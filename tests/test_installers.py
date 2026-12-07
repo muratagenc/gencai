@@ -134,6 +134,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
             }
             proc = subprocess.run(
                 ["sh", str(ROOT / "install.sh")],
+                start_new_session=True,  # no /dev/tty: tune must not prompt (D-049)
                 cwd=str(ROOT),
                 env=env,
                 capture_output=True,
@@ -232,6 +233,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
             # install.sh refuses to clobber a foreign launcher without --force.
             refused = subprocess.run(
                 ["sh", str(ROOT / "install.sh")],
+                start_new_session=True,  # no /dev/tty: tune must not prompt (D-049)
                 cwd=str(ROOT),
                 env=env,
                 capture_output=True,
@@ -260,6 +262,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
             # --force installs cleanly even into a Unicode HOME directory.
             forced = subprocess.run(
                 ["sh", str(ROOT / "install.sh"), "--force"],
+                start_new_session=True,  # no /dev/tty: tune must not prompt (D-049)
                 cwd=str(ROOT),
                 env=env,
                 capture_output=True,

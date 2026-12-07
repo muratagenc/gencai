@@ -79,6 +79,7 @@ bin/gencai run examples/hello.gai
 bin/gencai run examples/trading_rule.gai
 bin/gencai check examples/money.gai      # shows the error above
 bin/gencai hw                            # what hardware your machine has
+bin/gencai tune                          # suggestions for this machine; asks before any change
 ```
 
 On Windows: `bin\gencai.cmd run examples\hello.gai` (or `python -m gencai run examples/hello.gai`).
@@ -125,6 +126,7 @@ The full design is in **[SPEC.md](SPEC.md)**.
 | Compiler and runner (`gencai run`, `gencai check`, `gencai explain`, JSON errors for tools) | shipped in 0.1 |
 | Money, percentages, `shares`/`days` units, English-like trailing `if` | shipped in 0.1 |
 | Hardware check (`gencai hw`: CPU, cores, SIMD, RAM, GPU, NPU/TPU) | shipped in 0.1 |
+| Install-time tune check (`gencai tune`: opt-in gencai settings, never edits existing files, D-049) | built, in the next release |
 | Installers for Linux, macOS and Windows (x86_64 and ARM64) | shipped in 0.1 |
 | Native packages: apt, Homebrew, winget, Scoop, Chocolatey, Snap, Flatpak, Docker, Nix, PyPI | in progress |
 | First measured benchmarks; parallel loops on all CPU cores | planned (0.1.1) |

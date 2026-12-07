@@ -527,3 +527,11 @@ since: 0.1
 error: E052
 mention: Python
 ```
+
+## 10. Toolchain settings (D-049)
+
+Read by `gencai/settings.py` (`load_settings`, read-only, never raises). Precedence: `GENCAI_WORKERS` /
+`GENCAI_GPU` / `GENCAI_CACHE_DIR` > user `settings.json` > newest valid `tune-NNNN.json` (created only by
+`gencai tune`, never edited) > defaults. Keys (schema_version 1): `workers` int 1..1024 or null (used by `par`
+from 0.1.1), `gpu` `"auto"|"off"` (used from 0.5), `cache_dir` absolute path or null. Bad values warn once and
+use the default. No setting changes the meaning of a program, only where/how it runs.

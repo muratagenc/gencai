@@ -142,7 +142,7 @@ Get-FileHash .\exc-v0.1.0-windows-x64.zip -Algorithm SHA256
 
 ## 6. Hardware check (`gencai hw`)
 
-Both `install.sh` and `install.ps1` run `gencai hw` automatically. You can re-run it at any time:
+Both `install.sh` and `install.ps1` run `gencai hw` automatically (creating hw.json only if none exists; an existing one is never changed). You can re-run it at any time:
 
 ```sh
 gencai hw            # Plain-English summary + saves hw.json v1
@@ -154,6 +154,17 @@ gencai hw --json     # Prints the hw.json v1 profile as JSON
 
 - **Config path:** `~/.config/gencai/hw.json` on Linux/macOS (`$XDG_CONFIG_HOME/gencai/hw.json` if set), or `%APPDATA%\gencai\hw.json` on Windows.
 - **What `0.1` uses today:** single-core Python runtime plus this hardware report. Multi-core CPU `par` arrives in `0.1.1`, native C threads + SIMD in `0.3`, and GPU/TPU offload in `0.5` (Track A, [D-019](decisions.md)).
+
+### Speed settings check (`gencai tune`, D-049)
+
+Both installers then run `gencai tune`. It reads your CPU, usable cores, RAM (total and free), GPU and driver tools, NPU/TPU, free disk at the gencai folders, Python version and C compiler, and lists suggestions with what / why / effect / undo.
+
+- It **never edits, moves or deletes an existing file** (not hw.json, not settings.json, not your shell files). The only thing it can write is a new `tune-NNNN.json` next to hw.json, and only after you answer yes (default: no; `a` = yes to all, `q` = none).
+- Under `curl | sh` it asks on your terminal (`/dev/tty`), never on the piped script. With no terminal at all, in CI, or with `--no` / `GENCAI_TUNE=no` it only reports and changes nothing. `install.sh --yes` / `install.ps1 -Yes` (or `GENCAI_TUNE=yes`) applies without asking.
+- Things outside gencai (newer Python, GPU drivers, a C compiler, freeing disk) are printed as commands/links for you to run; gencai never installs software or needs admin rights.
+- `gencai tune --show` shows the settings in use and where each comes from; `gencai tune --undo` removes the newest tune file (only if unchanged). Your own `settings.json` and `GENCAI_WORKERS` / `GENCAI_GPU` / `GENCAI_CACHE_DIR` always win.
+- In 0.1 no setting changes speed yet: `workers` is used from 0.1.1, GPU from 0.5.
+- The installers stop **before copying anything** if free disk is below what the install needs (2 × the files + 1 MiB).
 
 ---
 

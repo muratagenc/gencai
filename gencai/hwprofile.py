@@ -151,7 +151,26 @@ def _resolve_tool(env: ProbeEnv, name: str, abs_candidates: tuple[str, ...] = ()
         if env.path_exists(candidate):
             return candidate
     found = env.which(name)
-    return found if found else None
+    if not found:
+        return None
+    # D-049: never run a tool found only in the current directory (Windows `shutil.which`
+    # searches cwd first, so a downloaded folder could plant `nvidia-smi.exe`).
+    if not os.path.isabs(found):
+        return None
+    try:
+        tool_dir = os.path.normcase(os.path.dirname(os.path.abspath(found)))
+        cwd = os.path.normcase(os.path.abspath(os.getcwd()))
+    except OSError:
+        return found
+    if tool_dir == cwd:
+        path_dirs = {
+            os.path.normcase(os.path.abspath(p))
+            for p in env.env_vars.get("PATH", "").split(os.pathsep)
+            if p and os.path.isabs(p)
+        }
+        if cwd not in path_dirs:
+            return None
+    return found
 
 
 def _run_tool(

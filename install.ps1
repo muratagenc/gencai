@@ -13,7 +13,9 @@ param(
     [switch]$NoPath,
     [switch]$Force,
     [switch]$Uninstall,
-    [switch]$Purge
+    [switch]$Purge,
+    [switch]$Yes,
+    [switch]$No
 )
 
 $ErrorActionPreference = "Stop"
@@ -134,6 +136,21 @@ try {
         $resolvedSrc = $found.FullName
     }
 
+    # Disk gate (D-049): stop BEFORE anything is removed or copied. Need = 2 x copied files + 1 MiB.
+    try {
+        $srcBytes = (Get-ChildItem -LiteralPath (Join-Path $resolvedSrc "gencai"), (Join-Path $resolvedSrc "examples") -Recurse -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+        $needBytes = if ($env:GENCAI_MIN_FREE_KB) { [int64]$env:GENCAI_MIN_FREE_KB * 1024 } else { [int64]$srcBytes * 2 + 1MB }
+        $probe = $InstallRoot
+        while ($probe -and -not (Test-Path -LiteralPath $probe)) { $probe = Split-Path -Parent $probe }
+        $freeBytes = ([System.IO.DriveInfo]::new([System.IO.Path]::GetPathRoot((Resolve-Path -LiteralPath $probe).Path))).AvailableFreeSpace
+    } catch {
+        $freeBytes = $null
+        Write-Warning "Could not read free disk space for $InstallRoot; continuing."
+    }
+    if ($null -ne $freeBytes -and $freeBytes -lt $needBytes) {
+        throw "Not enough disk space for gencai: $([int64]($freeBytes / 1KB)) KiB free, $([int64]($needBytes / 1KB)) KiB needed. Nothing was changed. Free some space or set GENCAI_DATA_DIR to another drive."
+    }
+
     New-Item -ItemType Directory -Force -Path $InstallRoot, $BinDir | Out-Null
     foreach ($sub in @("gencai", "examples")) {
         $dst = Join-Path $InstallRoot $sub
@@ -225,9 +242,18 @@ exit /b %errorlevel%
     Write-Host ""
 
     try {
-        & $excCmdPath hw
+        & $excCmdPath hw --no-overwrite
     } catch {
         Write-Warning "Hardware probe (gencai hw) did not complete: $_"
+    }
+    # gencai tune (D-049): asks per item in a console, changes nothing otherwise; never fails the install.
+    Write-Host ""
+    $tuneArgs = @("tune")
+    if ($No) { $tuneArgs += "--no" } elseif ($Yes) { $tuneArgs += "--yes" }
+    try {
+        & $excCmdPath @tuneArgs
+    } catch {
+        Write-Warning "gencai tune did not complete: $_ (run 'gencai tune' later)"
     }
     Write-Host ""
     Write-Host "Ready! Try:"

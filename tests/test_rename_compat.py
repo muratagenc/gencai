@@ -115,7 +115,7 @@ class InstallerUpgradeTests(unittest.TestCase):
             (home / "cfg" / "excession").mkdir(parents=True)
             (home / "cfg" / "excession" / "hw.json").write_text("{}")
 
-            inst = subprocess.run(["sh", str(ROOT / "install.sh")], cwd=ROOT, env=env,
+            inst = subprocess.run(["sh", str(ROOT / "install.sh")], cwd=ROOT, env=env, start_new_session=True,
                                   capture_output=True, text=True)
             self.assertEqual(inst.returncode, 0, inst.stderr)
             self.assertFalse((home / "data" / "excession").exists())
@@ -142,7 +142,7 @@ class InstallerUpgradeTests(unittest.TestCase):
             bin_dir.mkdir(parents=True)
             foreign = bin_dir / "exc"
             foreign.write_text("#!/bin/sh\necho someone-else\n")
-            inst = subprocess.run(["sh", str(ROOT / "install.sh")], cwd=ROOT, env=env,
+            inst = subprocess.run(["sh", str(ROOT / "install.sh")], cwd=ROOT, env=env, start_new_session=True,
                                   capture_output=True, text=True)
             self.assertEqual(inst.returncode, 0, inst.stderr)
             self.assertIn("someone-else", foreign.read_text())

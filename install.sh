@@ -14,13 +14,18 @@ REF="${GENCAI_REF:-main}"
 DATA_DIR="${GENCAI_DATA_DIR:-${EXCESSION_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/gencai}}"  # rename-compat
 BIN_DIR="${GENCAI_BIN_DIR:-${EXCESSION_BIN_DIR:-$HOME/.local/bin}}"  # rename-compat
 FORCE="${GENCAI_FORCE:-${EXCESSION_FORCE:-0}}"  # rename-compat
+TUNE_MODE="${GENCAI_TUNE:-}"
 
 for arg in "$@"; do
     case "$arg" in
         --force|-f) FORCE=1 ;;
+        --yes) TUNE_MODE=yes ;;
+        --no) TUNE_MODE=no ;;
         -h|--help)
-            printf 'Usage: %s [--force]\n' "$0"
+            printf 'Usage: %s [--force] [--yes|--no]\n' "$0"
             printf '  --force  Overwrite an existing %s/gencai not managed by install.sh\n' "$BIN_DIR"
+            printf '  --yes    Apply every gencai tune suggestion without asking\n'
+            printf '  --no     Show gencai tune suggestions but change nothing\n'
             exit 0
             ;;
         *)
@@ -123,6 +128,25 @@ if [ -e "${BIN_DIR}/gencai" ] || [ -L "${BIN_DIR}/gencai" ]; then
     fi
 fi
 
+# Disk gate (D-049): the one check that stops the install, BEFORE anything is removed or copied.
+# Need = 2 x the files we copy (room for Python's __pycache__) + 1 MiB for settings.
+nearest_existing() {
+    d="$1"
+    while [ ! -d "$d" ] && [ "$d" != "/" ] && [ "$d" != "." ]; do d="$(dirname -- "$d")"; done
+    printf '%s' "$d"
+}
+SRC_KB="$(du -sk "${SRC_DIR}/gencai" "${SRC_DIR}/examples" 2>/dev/null | awk '{s += $1} END {print s + 0}')"
+NEED_KB="${GENCAI_MIN_FREE_KB:-$((SRC_KB * 2 + 1024))}"
+FREE_KB="$(df -Pk "$(nearest_existing "$DATA_DIR")" 2>/dev/null | awk 'NR == 2 {print $4}')"
+case "$FREE_KB" in
+    ''|*[!0-9]*) say "warning: could not read free disk space for ${DATA_DIR}; continuing." ;;
+    *)
+        if [ "$FREE_KB" -lt "$NEED_KB" ]; then
+            die "Not enough disk space for gencai: ${FREE_KB} KiB free at $(nearest_existing "$DATA_DIR"), ${NEED_KB} KiB needed. Nothing was changed. Free some space or set GENCAI_DATA_DIR to another disk."
+        fi
+        ;;
+esac
+
 mkdir -p "$DATA_DIR" "$BIN_DIR"
 rm -rf "${DATA_DIR}/gencai" "${DATA_DIR}/examples"
 cp -R "${SRC_DIR}/gencai" "${DATA_DIR}/gencai"
@@ -190,7 +214,17 @@ say "Installed gencai to ${DATA_DIR}"
 say "Launcher created at ${BIN_DIR}/gencai"
 say ""
 
-"${BIN_DIR}/gencai" hw || true
+# hw.json is created only if missing; an existing one is never changed (D-049).
+"${BIN_DIR}/gencai" hw --no-overwrite || true
+
+# gencai tune (D-049). Under `curl ... | sh` stdin IS this script, so tune may only ever read the
+# terminal (/dev/tty); without one it reports and changes nothing. It never fails the install.
+say ""
+if [ -z "$TUNE_MODE" ] && [ -z "${CI:-}" ] && (exec </dev/tty) 2>/dev/null; then
+    "${BIN_DIR}/gencai" tune </dev/tty || say "warning: gencai tune did not complete; run 'gencai tune' later."
+else
+    GENCAI_TUNE="$TUNE_MODE" "${BIN_DIR}/gencai" tune </dev/null || say "warning: gencai tune did not complete; run 'gencai tune' later."
+fi
 
 case ":${PATH:-}:" in
     *":${BIN_DIR}:"*)
