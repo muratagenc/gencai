@@ -5,8 +5,8 @@ pkgver=@VERSION@
 pkgrel=1
 pkgdesc='Statically checked language with exact money and friendly errors'
 arch=('any')
-replaces=('excession')  # rename-compat (D-047)
-conflicts=('excession')  # rename-compat (D-047)
+replaces=('excession')  # rename-compat (D-048)
+conflicts=('excession')  # rename-compat (D-048)
 url='https://github.com/muratagenc/gencai'
 license=('Apache-2.0')
 depends=('python>=3.10')

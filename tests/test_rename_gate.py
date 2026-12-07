@@ -1,5 +1,5 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-"""D-047 rename gate: the old name may appear only in history files, the shim, and marked compat lines."""
+"""D-048 rename gate: the old name may appear only in history files, the shim, and marked compat lines."""
 from __future__ import annotations
 
 import re
@@ -60,7 +60,7 @@ def find_violations() -> list[str]:
 class RenameGateTests(unittest.TestCase):
     def test_old_name_only_in_allowlist(self):
         bad = find_violations()
-        self.assertEqual(bad, [], "old name outside the D-047 allowlist:\n" + "\n".join(bad))
+        self.assertEqual(bad, [], "old name outside the D-048 allowlist:\n" + "\n".join(bad))
 
     def test_gate_catches_a_stray_use(self):
         # The gate must not be a no-op: an unmarked line in a normal file is reported.

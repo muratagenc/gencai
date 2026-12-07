@@ -18,9 +18,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$InstallRoot = if ($env:GENCAI_DATA_DIR) { $env:GENCAI_DATA_DIR } elseif ($env:EXCESSION_DATA_DIR) { $env:EXCESSION_DATA_DIR } else { Join-Path $env:LOCALAPPDATA "gencai" }  # rename-compat (D-047)
-$BinDir = if ($env:GENCAI_BIN_DIR) { $env:GENCAI_BIN_DIR } elseif ($env:EXCESSION_BIN_DIR) { $env:EXCESSION_BIN_DIR } else { Join-Path $InstallRoot "bin" }  # rename-compat (D-047)
-$ConfigDir = if ($env:GENCAI_CONFIG_DIR) { $env:GENCAI_CONFIG_DIR } elseif ($env:EXCESSION_CONFIG_DIR) { $env:EXCESSION_CONFIG_DIR } else { Join-Path $env:APPDATA "gencai" }  # rename-compat (D-047)
+$InstallRoot = if ($env:GENCAI_DATA_DIR) { $env:GENCAI_DATA_DIR } elseif ($env:EXCESSION_DATA_DIR) { $env:EXCESSION_DATA_DIR } else { Join-Path $env:LOCALAPPDATA "gencai" }  # rename-compat (D-048)
+$BinDir = if ($env:GENCAI_BIN_DIR) { $env:GENCAI_BIN_DIR } elseif ($env:EXCESSION_BIN_DIR) { $env:EXCESSION_BIN_DIR } else { Join-Path $InstallRoot "bin" }  # rename-compat (D-048)
+$ConfigDir = if ($env:GENCAI_CONFIG_DIR) { $env:GENCAI_CONFIG_DIR } elseif ($env:EXCESSION_CONFIG_DIR) { $env:EXCESSION_CONFIG_DIR } else { Join-Path $env:APPDATA "gencai" }  # rename-compat (D-048)
 
 function Test-ManagedLauncher {
     param([string]$Path)
@@ -28,7 +28,7 @@ function Test-ManagedLauncher {
     $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
     if ($item -and ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) { return $false }
     $text = Get-Content -LiteralPath $Path -Raw -ErrorAction SilentlyContinue
-    return [bool]($text -and ($text -match "Managed by (gencai|Excession) install\.ps1"))  # rename-compat (D-047)
+    return [bool]($text -and ($text -match "Managed by (gencai|Excession) install\.ps1"))  # rename-compat (D-048)
 }
 
 if ($Uninstall) {

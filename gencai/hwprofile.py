@@ -861,13 +861,13 @@ def detect_hardware(env: ProbeEnv | None = None) -> dict[str, Any]:
     return profile
 
 
-LEGACY_NAME = "excession"  # rename-compat: pre-D-047 config folder and env prefix
+LEGACY_NAME = "excession"  # rename-compat: pre-D-048 config folder and env prefix
 
 
 def default_hw_path(env_vars: dict[str, str] | None = None, system: str | None = None) -> Path:
     """Return the user config path for `hw.json` (D-019).
 
-    D-047 rename: `GENCAI_CONFIG_DIR` wins, then the legacy env var. Without an override, the new
+    D-048 rename: `GENCAI_CONFIG_DIR` wins, then the legacy env var. Without an override, the new
     `gencai/` folder is used unless only the legacy folder holds a `hw.json`, which is then read
     (so existing users keep their saved profile).
     """

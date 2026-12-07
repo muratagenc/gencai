@@ -209,7 +209,7 @@ def _deb_control(package: str, version: str, architecture: str) -> str:
     return "\n".join(lines)
 
 
-LEGACY_DEBS = "excession, python3-excession"  # rename-compat: pre-D-047 package names
+LEGACY_DEBS = "excession, python3-excession"  # rename-compat: pre-D-048 package names
 
 
 def build_deb(output_dir: Path, *, package: str = "python3-gencai", architecture: str = "all", binary: Path | None = None, root: Path = ROOT) -> Path:

@@ -8,7 +8,7 @@ Commands:
   gencai hw [--json] [--explain]         Detect hardware and save hw.json (D-019)
   gencai FILE.gai                        Shorthand for `gencai run FILE.gai`
 
-Renamed from the old name in D-047: the `exc` command and `.exc` files still work for
+Renamed from the old name in D-048: the `exc` command and `.exc` files still work for
 one minor release and print a one-line deprecation note on stderr (never in JSON mode).
 """
 from __future__ import annotations
@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     if getattr(args, "file", "").endswith(LEGACY_EXTENSION):
-        _note(f"the `.exc` extension is deprecated; rename `{args.file}` to end in `.gai` (D-047).", argv)
+        _note(f"the `.exc` extension is deprecated; rename `{args.file}` to end in `.gai` (D-048).", argv)
 
     if args.cmd is None:
         ap.print_help()
@@ -151,10 +151,10 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def main_exc(argv: list[str] | None = None) -> int:
-    """Deprecated `exc` command (D-047): same as `gencai`, plus a one-line stderr note."""
+    """Deprecated `exc` command (D-048): same as `gencai`, plus a one-line stderr note."""
     argv = list(sys.argv[1:] if argv is None else argv)
     _ensure_utf8_streams()
-    _note("the `exc` command is deprecated; use `gencai` (the language was renamed, D-047).", argv)
+    _note("the `exc` command is deprecated; use `gencai` (the language was renamed, D-048).", argv)
     return main(argv)
 
 

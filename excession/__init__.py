@@ -1,5 +1,5 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-"""Deprecated alias for the `gencai` package (the language was renamed from Excession, D-047).
+"""Deprecated alias for the `gencai` package (the language was renamed from Excession, D-048).
 
 `import excession` and `from excession.parser import ...` keep working for one minor release
 (removed in 0.3.0). Every `excession.X` submodule IS `gencai.X` (same module object), so
@@ -13,7 +13,7 @@ import gencai
 from gencai import __author__, __copyright__, __license__, __version__  # noqa: F401
 
 warnings.warn(
-    "the `excession` package is deprecated; import `gencai` instead (renamed in D-047, removed in 0.3.0)",
+    "the `excession` package is deprecated; import `gencai` instead (renamed in D-048, removed in 0.3.0)",
     DeprecationWarning,
     stacklevel=2,
 )

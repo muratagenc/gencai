@@ -2,7 +2,7 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
 """Repo launcher for gencai 0.1 (`bin/gencai run|check|explain|hw`, or `bin/gencai FILE.gai`).
 
-Lives in bin/ because the repo root already holds the `gencai/` package folder (D-047).
+Lives in bin/ because the repo root already holds the `gencai/` package folder (D-048).
 """
 from __future__ import annotations
 

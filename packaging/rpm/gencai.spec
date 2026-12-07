@@ -8,7 +8,7 @@ URL:            https://github.com/muratagenc/gencai
 Source0:        https://github.com/muratagenc/gencai/archive/refs/tags/v%{version}.tar.gz
 Source1:        gencai-rpm
 BuildArch:      noarch
-# rename-compat (D-047): replaces the pre-rename package
+# rename-compat (D-048): replaces the pre-rename package
 Obsoletes:      excession < 0.1.1
 # rename-compat
 Provides:       excession = %{version}-%{release}

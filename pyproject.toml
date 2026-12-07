@@ -38,7 +38,7 @@ Issues = "https://github.com/muratagenc/gencai/issues"
 
 [project.scripts]
 gencai = "gencai.__main__:main"
-exc = "gencai.__main__:main_exc"  # deprecated alias (D-047)
+exc = "gencai.__main__:main_exc"  # deprecated alias (D-048)
 
 [tool.setuptools.packages.find]
-include = ["gencai*", "excession*"]  # excession = deprecated shim (D-047)  # rename-compat
+include = ["gencai*", "excession*"]  # excession = deprecated shim (D-048)  # rename-compat

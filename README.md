@@ -7,7 +7,7 @@
 
 Created by **Murat A. Genc** ([@muratagenc](https://github.com/muratagenc)) — creator, owner and lead designer.
 
-*gencai was formerly called Excession (renamed 2026-12-07, D-047). The old `exc` command and `.exc` files still work
+*gencai was formerly called Excession (renamed 2026-12-07, D-048). The old `exc` command and `.exc` files still work
 for one minor release; see [RENAME.md](RENAME.md).*
 
 **gencai is a new programming language that reads like Python, catches mistakes before your program runs, and

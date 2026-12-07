@@ -1,5 +1,5 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-"""D-047 compatibility: the pre-rename `excession` package, `exc` command, `.exc` files and config folder."""
+"""D-048 compatibility: the pre-rename `excession` package, `exc` command, `.exc` files and config folder."""
 from __future__ import annotations
 
 import importlib

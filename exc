@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-"""Deprecated root launcher `./exc` (D-047): same as `bin/gencai`, plus a one-line stderr note."""
+"""Deprecated root launcher `./exc` (D-048): same as `bin/gencai`, plus a one-line stderr note."""
 from __future__ import annotations
 
 import os

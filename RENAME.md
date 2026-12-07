@@ -1,4 +1,4 @@
-# Renamed: Excession → gencai (D-047, 2026-12-07)
+# Renamed: Excession → gencai (D-048, 2026-12-07)
 
 The language created by **Murat A. Genc** (@muratagenc) was called **Excession** until 2026-12-07 and is now
 **gencai** (all lowercase). Command `gencai`, source files `*.gai`, Python package `gencai`.

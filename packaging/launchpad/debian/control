@@ -10,7 +10,7 @@ Rules-Requires-Root: no
 Package: gencai
 Architecture: all
 Depends: ${misc:Depends}, python3 (>= 3.10)
-# rename-compat (D-047): take over from the pre-rename packages
+# rename-compat (D-048): take over from the pre-rename packages
 Replaces: excession, python3-excession
 # rename-compat
 Breaks: excession, python3-excession

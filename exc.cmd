@@ -1,6 +1,6 @@
 @echo off
 rem Copyright 2026 Murat A. Genc. Apache-2.0.
-rem Deprecated Windows launcher (D-047): use gencai.cmd. Same commands, plus a stderr note.
+rem Deprecated Windows launcher (D-048): use gencai.cmd. Same commands, plus a stderr note.
 setlocal
 set "EXC_ROOT=%~dp0"
 if "%EXC_ROOT:~-1%"=="\" set "EXC_ROOT=%EXC_ROOT:~0,-1%"

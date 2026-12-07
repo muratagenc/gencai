@@ -7,7 +7,7 @@
 # Or directly over HTTPS:
 #   curl -fsSL https://raw.githubusercontent.com/muratagenc/gencai/main/install.sh | sh
 set -eu
-# rename-compat (D-047): every GENCAI_* setting falls back to the pre-rename EXCESSION_* name.
+# rename-compat (D-048): every GENCAI_* setting falls back to the pre-rename EXCESSION_* name.
 
 REPO="${GENCAI_REPO:-muratagenc/gencai}"
 REF="${GENCAI_REF:-main}"
@@ -164,7 +164,7 @@ exec "\$EXC_PY" -m gencai "\$@"
 EOF
 chmod 755 "${BIN_DIR}/gencai"
 
-# Deprecated `exc` alias (D-047): replace an older managed launcher, never a foreign `exc`.
+# Deprecated `exc` alias (D-048): replace an older managed launcher, never a foreign `exc`.
 if { [ ! -e "${BIN_DIR}/exc" ] && [ ! -L "${BIN_DIR}/exc" ]; } || is_managed_launcher "${BIN_DIR}/exc"; then
     rm -f "${BIN_DIR:?}/exc"
     cat > "${BIN_DIR}/exc" <<EOF

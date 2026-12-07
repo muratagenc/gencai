@@ -2,7 +2,7 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
 # gencai uninstaller for Linux and macOS.
 set -eu
-# rename-compat (D-047): every GENCAI_* setting falls back to the pre-rename EXCESSION_* name.
+# rename-compat (D-048): every GENCAI_* setting falls back to the pre-rename EXCESSION_* name.
 
 DATA_DIR="${GENCAI_DATA_DIR:-${EXCESSION_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/gencai}}"  # rename-compat
 BIN_DIR="${GENCAI_BIN_DIR:-${EXCESSION_BIN_DIR:-$HOME/.local/bin}}"  # rename-compat

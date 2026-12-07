@@ -10,7 +10,7 @@ From 0.1 on, these pairs are golden tests. `tests/test_docs.py` already checks t
 
 ---
 
-Name and files (D-047, shipped): the language is **gencai** (formerly called Excession). Source files end in `.gai`;
+Name and files (D-048, shipped): the language is **gencai** (formerly called Excession). Source files end in `.gai`;
 the command is `gencai` (`gencai FILE.gai` is short for `gencai run FILE.gai`). Until 0.3.0 the old `exc` command and
 `.exc` files still work and print one `note:` line on stderr (never in JSON mode). See `RENAME.md`.
 
