@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 
-PKG = Path(__file__).resolve().parents[1] / "excession"
+PKG = Path(__file__).resolve().parents[1] / "gencai"
 # In sys.stdlib_module_names of newer Pythons but missing from 3.10.
 NOT_IN_310 = {"tomllib", "_tomllib", "wsgiref.types"}
 
@@ -26,7 +26,7 @@ class StdlibOnly(unittest.TestCase):
         for f in sorted(PKG.rglob("*.py")):
             for line, mod in imported_modules(f):
                 top = mod.split(".")[0]
-                if top == "excession" or top == "__future__":
+                if top == "gencai" or top == "__future__":
                     continue
                 if top not in sys.stdlib_module_names or top in NOT_IN_310 or mod in NOT_IN_310:
                     bad.append(f"{f.name}:{line} imports {mod}")
@@ -51,7 +51,7 @@ class StdlibOnly(unittest.TestCase):
 
     def test_python_310_syntax_compatibility(self):
         root = Path(__file__).resolve().parents[1]
-        targets = [*sorted(PKG.rglob("*.py")), *sorted((root / "tests").rglob("*.py")), root / "exc"]
+        targets = [*sorted(PKG.rglob("*.py")), *sorted((root / "tests").rglob("*.py")), *sorted((root / "excession").rglob("*.py")), root / "bin" / "gencai", root / "exc"]  # rename-compat
         for path in targets:
             src = path.read_text(encoding="utf-8")
             ast.parse(src, filename=str(path), feature_version=(3, 10))

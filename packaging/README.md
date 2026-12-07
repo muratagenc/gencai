@@ -1,9 +1,9 @@
 # Packaging sources
 
-Excession is created and owned by **Murat A. Genc**. Copyright 2026 Murat A. Genc; Apache-2.0.
+gencai is created and owned by **Murat A. Genc**. Copyright 2026 Murat A. Genc; Apache-2.0.
 
-These files are **build definitions, not published packages**. `python3 -m excession.packaging render DIR`
-renders every versioned manifest from `excession/__init__.py` (D-046). Hashes in test renders are deliberately
+These files are **build definitions, not published packages**. `python3 -m gencai.packaging render DIR`
+renders every versioned manifest from `gencai/__init__.py` (D-046). Hashes in test renders are deliberately
 all zero; CI replaces them with release-asset SHA-256 values before publication. Never publish a zero-hash
 manifest.
 
@@ -15,4 +15,4 @@ manifest.
 - `rpm/`, `aur/`, `alpine/`, `snap/`, `flatpak/`, `docker/`, `nix/`: Linux and universal definitions.
 
 Status and exact one-time setup are in [../PACKAGING.md](../PACKAGING.md). Generic algorithms: **no sharedlib copy**
-is needed for package templates; the stdlib ar/deb inspector is Excession-specific test infrastructure (D-018).
+is needed for package templates; the stdlib ar/deb inspector is gencai-specific test infrastructure (D-018).

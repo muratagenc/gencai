@@ -34,23 +34,23 @@ class InstallerAndPackagingTests(unittest.TestCase):
             self.assertEqual(len(data["build-system"]["requires"]), 1)
             self.assertTrue(data["build-system"]["requires"][0].startswith("setuptools"))
             proj = data["project"]
-            self.assertEqual(proj["name"], "excession")
+            self.assertEqual(proj["name"], "gencai")
             self.assertEqual(proj["requires-python"], ">=3.10")
             self.assertEqual(proj["license"], "Apache-2.0")
             self.assertEqual(proj["license-files"], ["LICENSE", "NOTICE", "AUTHORS.md"])
             self.assertEqual(proj["authors"], [{"name": "Murat A. Genc"}])
             self.assertEqual(proj["dependencies"], [])
-            self.assertEqual(proj["scripts"]["exc"], "excession.__main__:main")
+            self.assertEqual(proj["scripts"]["gencai"], "gencai.__main__:main")
         else:
             # Python 3.10 fallback checks (no pip/tomli dependency, D-017).
             self.assertIn('build-backend = "setuptools.build_meta"', raw)
-            self.assertIn('name = "excession"', raw)
+            self.assertIn('name = "gencai"', raw)
             self.assertIn('requires-python = ">=3.10"', raw)
             self.assertIn('license = "Apache-2.0"', raw)
             self.assertIn('license-files = ["LICENSE", "NOTICE", "AUTHORS.md"]', raw)
             self.assertIn('name = "Murat A. Genc"', raw)
             self.assertIn("dependencies = []", raw)
-            self.assertIn('exc = "excession.__main__:main"', raw)
+            self.assertIn('exc = "gencai.__main__:main"', raw)
 
     def test_install_artifacts_docs_and_workflows_exist(self):
         required = [
@@ -58,6 +58,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
             "install.sh",
             "uninstall.sh",
             "install.ps1",
+            "bin/gencai.cmd",
             "exc.cmd",
             "INSTALL.md",
             ".github/workflows/tests.yml",
@@ -67,7 +68,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
             self.assertTrue((ROOT / rel).exists(), f"missing required Step 1b file: {rel}")
 
         install_md = (ROOT / "INSTALL.md").read_text(encoding="utf-8")
-        for needle in ("Murat A. Genc", "SHA256SUMS.txt", "SmartScreen", "Gatekeeper", "exc hw", "uninstall"):
+        for needle in ("Murat A. Genc", "SHA256SUMS.txt", "SmartScreen", "Gatekeeper", "gencai hw", "uninstall"):
             self.assertIn(needle, install_md, f"INSTALL.md must document {needle}")
 
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -82,7 +83,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
             "build-windows-arm64",
             "SHA256SUMS.txt",
             "PyInstaller",
-            "excession/__main__.py",
+            "gencai/__main__.py",
             "py3-none-any",
             "explain E040",
             "check --format=json",
@@ -100,10 +101,10 @@ class InstallerAndPackagingTests(unittest.TestCase):
         ps1_txt = ps1_raw.decode("utf-8")
         self.assertNotIn("-Encoding Ascii", ps1_txt, "install.ps1 must not truncate Unicode paths to ASCII")
         for needle in (
-            "Managed by Excession install.ps1",
+            "Managed by gencai install.ps1",
             "UTF8Encoding($false)",
             "chcp 65001",
-            "Ship exc.cmd only",
+            "Ship gencai.cmd only",
             "if exist \"$cmdPyExe\"",
             "finally {",
             "Remove-Item -LiteralPath $lPath",
@@ -117,7 +118,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
         self.assertIn("*.cmd text eol=crlf", gitattr)
 
         # Ensure POSIX scripts do not contain CRLF.
-        for posix_script in ("install.sh", "uninstall.sh", "exc"):
+        for posix_script in ("install.sh", "uninstall.sh", "bin/gencai", "exc"):
             raw = (ROOT / posix_script).read_bytes()
             self.assertNotIn(b"\r\n", raw, f"{posix_script} must use LF line endings")
 
@@ -128,7 +129,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
             env = {
                 "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
                 "HOME": str(tmp_home),
-                "EXCESSION_PYTHON": sys.executable,
+                "GENCAI_PYTHON": sys.executable,
             }
             proc = subprocess.run(
                 ["sh", str(ROOT / "install.sh")],
@@ -141,21 +142,21 @@ class InstallerAndPackagingTests(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, f"install.sh failed:\n{proc.stdout}\n{proc.stderr}")
 
-            exc_bin = tmp_home / ".local" / "bin" / "exc"
-            data_dir = tmp_home / ".local" / "share" / "excession"
-            hw_json = tmp_home / ".config" / "excession" / "hw.json"
+            exc_bin = tmp_home / ".local" / "bin" / "gencai"
+            data_dir = tmp_home / ".local" / "share" / "gencai"
+            hw_json = tmp_home / ".config" / "gencai" / "hw.json"
             self.assertTrue(exc_bin.exists(), "installed exc launcher missing")
             self.assertTrue(os.access(exc_bin, os.X_OK), "installed exc launcher not executable")
-            self.assertTrue((data_dir / "excession" / "__main__.py").exists())
+            self.assertTrue((data_dir / "gencai" / "__main__.py").exists())
             self.assertTrue((data_dir / "uninstall.sh").exists(), "install.sh should install local uninstall.sh copy")
-            self.assertTrue(hw_json.exists(), "install.sh must run exc hw and create hw.json")
+            self.assertTrue(hw_json.exists(), "install.sh must run gencai hw and create hw.json")
 
             hw_data = json.loads(hw_json.read_text(encoding="utf-8"))
             self.assertEqual(hw_data["schema_version"], 1)
             self.assertIn("unified_memory", hw_data)
 
             run_proc = subprocess.run(
-                [str(exc_bin), "run", str(ROOT / "examples" / "hello.exc")],
+                [str(exc_bin), "run", str(ROOT / "examples" / "hello.gai")],
                 cwd=str(tmp_home),
                 env=env,
                 capture_output=True,
@@ -164,7 +165,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
                 timeout=15,
             )
             self.assertEqual(run_proc.returncode, 0, run_proc.stderr)
-            self.assertEqual(run_proc.stdout.strip(), "Hello from Excession 0.1!")
+            self.assertEqual(run_proc.stdout.strip(), "Hello from gencai 0.1!")
 
             # Verify launcher prints a clear error if the recorded Python interpreter moved/was removed.
             broken_shim = tmp_home / "broken-exc"
@@ -218,13 +219,13 @@ class InstallerAndPackagingTests(unittest.TestCase):
             tmp_home = Path(tmp)
             bin_dir = tmp_home / ".local" / "bin"
             bin_dir.mkdir(parents=True)
-            decoy = bin_dir / "exc"
+            decoy = bin_dir / "gencai"
             decoy.write_text("#!/bin/sh\necho pipx-owned\n", encoding="utf-8")
             decoy.chmod(0o755)
             env = {
                 "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
                 "HOME": str(tmp_home),
-                "EXCESSION_PYTHON": sys.executable,
+                "GENCAI_PYTHON": sys.executable,
             }
 
             # install.sh refuses to clobber a foreign launcher without --force.
@@ -267,7 +268,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
             )
             self.assertEqual(forced.returncode, 0, f"{forced.stdout}\n{forced.stderr}")
             run_proc = subprocess.run(
-                [str(decoy), "run", str(ROOT / "examples" / "hello.exc")],
+                [str(decoy), "run", str(ROOT / "examples" / "hello.gai")],
                 cwd=str(tmp_home),
                 env=env,
                 capture_output=True,
@@ -276,7 +277,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
                 timeout=15,
             )
             self.assertEqual(run_proc.returncode, 0, run_proc.stderr)
-            self.assertEqual(run_proc.stdout.strip(), "Hello from Excession 0.1!")
+            self.assertEqual(run_proc.stdout.strip(), "Hello from gencai 0.1!")
 
             # Now uninstall.sh removes the managed launcher cleanly.
             un_managed = subprocess.run(
@@ -304,18 +305,19 @@ class InstallerAndPackagingTests(unittest.TestCase):
 
             bin_dir = venv_dir / ("Scripts" if os.name == "nt" else "bin")
             pip_exe = bin_dir / ("pip.exe" if os.name == "nt" else "pip")
-            exc_exe = bin_dir / ("exc.exe" if os.name == "nt" else "exc")
+            exc_exe = bin_dir / ("gencai.exe" if os.name == "nt" else "gencai")
 
             src_copy = tmp_path / "src"
             src_copy.mkdir()
             for fname in ("pyproject.toml", "README.md", "LICENSE", "NOTICE", "AUTHORS.md"):
                 if (ROOT / fname).exists():
                     shutil.copy2(ROOT / fname, src_copy / fname)
-            shutil.copytree(
-                ROOT / "excession",
-                src_copy / "excession",
-                ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
-            )
+            for pkg in ("gencai", "excession"):  # rename-compat
+                shutil.copytree(
+                    ROOT / pkg,
+                    src_copy / pkg,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+                )
 
             build_proc = subprocess.run(
                 [str(pip_exe), "wheel", str(src_copy), "--wheel-dir", str(wheel_dir)],
@@ -345,7 +347,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
                 else:
                     self.fail(f"pip wheel failed:\n{combined}")
 
-            wheels = sorted(wheel_dir.glob("excession-*-py3-none-any.whl"))
+            wheels = sorted(wheel_dir.glob("gencai-*-py3-none-any.whl"))
             self.assertEqual(len(wheels), 1, f"expected one py3-none-any wheel, found: {list(wheel_dir.iterdir())}")
             with zipfile.ZipFile(wheels[0]) as zf:
                 names = zf.namelist()
@@ -363,17 +365,17 @@ class InstallerAndPackagingTests(unittest.TestCase):
                 timeout=30,
             )
             self.assertEqual(inst_proc.returncode, 0, inst_proc.stderr)
-            self.assertTrue(exc_exe.exists(), "console script `exc` missing from venv")
+            self.assertTrue(exc_exe.exists(), "console script `gencai` missing from venv")
 
             run_proc = subprocess.run(
-                [str(exc_exe), "run", str(ROOT / "examples" / "hello.exc")],
+                [str(exc_exe), "run", str(ROOT / "examples" / "hello.gai")],
                 capture_output=True,
                 text=True,
                 encoding="utf-8",
                 timeout=15,
             )
             self.assertEqual(run_proc.returncode, 0, run_proc.stderr)
-            self.assertEqual(run_proc.stdout.strip(), "Hello from Excession 0.1!")
+            self.assertEqual(run_proc.stdout.strip(), "Hello from gencai 0.1!")
 
             explain_proc = subprocess.run(
                 [str(exc_exe), "explain", "E040"],
@@ -386,7 +388,7 @@ class InstallerAndPackagingTests(unittest.TestCase):
             self.assertIn("E040", explain_proc.stdout)
 
             check_proc = subprocess.run(
-                [str(exc_exe), "check", "--format=json", str(ROOT / "examples" / "money.exc")],
+                [str(exc_exe), "check", "--format=json", str(ROOT / "examples" / "money.gai")],
                 capture_output=True,
                 text=True,
                 encoding="utf-8",

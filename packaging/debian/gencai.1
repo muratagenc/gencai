@@ -1,0 +1,30 @@
+.TH EXC 1 "2026-12-02" "gencai @VERSION@" "User Commands"
+.SH NAME
+gencai \- compile, check and run gencai programs
+.SH SYNOPSIS
+.B gencai
+.RI [ run | check | explain | hw ]
+.RI [ arguments ]
+.SH DESCRIPTION
+gencai is a statically checked language with exact decimal money, value semantics,
+plain-English diagnostics and Python interop.
+.TP
+.B gencai run FILE.gai
+Compile and run a program.
+.TP
+.B gencai check FILE.gai
+Check without running. Use --format=json for NDJSON diagnostics.
+.TP
+.B gencai explain CODE
+Explain an error such as E040.
+.TP
+.B gencai hw [--json] [--explain] [--no-save]
+Report CPU, SIMD, RAM, GPU and NPU/TPU detection. Unknown hardware is not an error.
+.SH POST-INSTALL CHECK
+Run
+.B gencai --version && gencai hw
+as a user. Debian maintainer scripts deliberately do not run hardware probes.
+.SH AUTHOR
+Murat A. Genc <11024858+muratagenc@users.noreply.github.com>
+.SH COPYRIGHT
+Copyright 2026 Murat A. Genc. Apache-2.0.

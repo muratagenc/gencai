@@ -1,7 +1,7 @@
 exit: 1
-error E010: Unknown name `mesage`. Did you mean `message`?  (examples/typo.exc:3:7)
+error E010: Unknown name `mesage`. Did you mean `message`?  (examples/typo.gai:3:7)
   3 | print mesage
             ^^^^^^
   There is no `mesage` in scope, but `message` is defined.
   fix:  message
-  help: run `exc explain E010` for details
+  help: run `gencai explain E010` for details

@@ -1,5 +1,5 @@
-excession (@VERSION@-0ubuntu1~ppa1) noble; urgency=medium
+gencai (@VERSION@-0ubuntu1~ppa1) noble; urgency=medium
 
-  * Excession @VERSION@ source upload for the muratagenc/excession PPA.
+  * gencai @VERSION@ source upload for the muratagenc/gencai PPA.
 
  -- Murat A. Genc <11024858+muratagenc@users.noreply.github.com>  @DATE_RFC2822@

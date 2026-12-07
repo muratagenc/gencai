@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 try:
-    import yaml  # CI installs PyYAML explicitly; never an Excession runtime dependency.
+    import yaml  # CI installs PyYAML explicitly; never an gencai runtime dependency.
 except ImportError:
     print("PyYAML unavailable: strict YAML validation skipped locally, required in CI")
     raise SystemExit(0)

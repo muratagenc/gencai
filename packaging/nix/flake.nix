@@ -1,6 +1,6 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
 {
-  description = "Excession @VERSION@ by Murat A. Genc";
+  description = "gencai @VERSION@ by Murat A. Genc";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   outputs = { self, nixpkgs }:
     let
@@ -10,7 +10,7 @@
       packages = forAll (system:
         let pkgs = import nixpkgs { inherit system; }; in {
           default = pkgs.python3Packages.buildPythonApplication {
-            pname = "excession";
+            pname = "gencai";
             version = "@VERSION@";
             src = ./.;
             pyproject = true;
@@ -18,12 +18,12 @@
             doCheck = true;
             checkPhase = "python -m unittest discover -s tests -t .";
             postInstall = ''
-              $out/bin/exc --version
-              $out/bin/exc hw --no-save
+              $out/bin/gencai --version
+              $out/bin/gencai hw --no-save
             '';
             meta = with pkgs.lib; {
               description = "Statically checked language with exact money and friendly errors";
-              homepage = "https://github.com/muratagenc/excession";
+              homepage = "https://github.com/muratagenc/gencai";
               license = licenses.asl20;
               maintainers = [];
               platforms = platforms.unix;
@@ -31,7 +31,7 @@
           };
         });
       apps = forAll (system: {
-        default = { type = "app"; program = "${self.packages.${system}.default}/bin/exc"; };
+        default = { type = "app"; program = "${self.packages.${system}.default}/bin/gencai"; };
       });
     };
 }

@@ -1,5 +1,5 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-"""Tests for cross-platform hardware detection (`excession/hwprofile.py` and `exc hw`, D-019)."""
+"""Tests for cross-platform hardware detection (`gencai/hwprofile.py` and `gencai hw`, D-019)."""
 from __future__ import annotations
 
 import io
@@ -10,8 +10,8 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from excession import __main__ as app
-from excession.hwprofile import (
+from gencai import __main__ as app
+from gencai.hwprofile import (
     NOT_DETECTED,
     SCHEMA_VERSION,
     ProbeEnv,
@@ -390,8 +390,8 @@ class HardwareProfileTests(unittest.TestCase):
     def test_save_load_and_cli_hw_commands(self):
         with tempfile.TemporaryDirectory() as tmp:
             cfg = Path(tmp) / "cfg"
-            old_cfg = os.environ.get("EXCESSION_CONFIG_DIR")
-            os.environ["EXCESSION_CONFIG_DIR"] = str(cfg)
+            old_cfg = os.environ.get("GENCAI_CONFIG_DIR")
+            os.environ["GENCAI_CONFIG_DIR"] = str(cfg)
             try:
                 out_json = io.StringIO()
                 with redirect_stdout(out_json):
@@ -413,7 +413,7 @@ class HardwareProfileTests(unittest.TestCase):
                 with redirect_stdout(out_explain):
                     rc2 = app.main(["hw", "--explain", "--no-save"])
                 self.assertEqual(rc2, 0)
-                self.assertIn("exc hw --explain", out_explain.getvalue())
+                self.assertIn("gencai hw --explain", out_explain.getvalue())
 
                 # Verify save_profile skips rewrite when fingerprint is unchanged and updates on change.
                 p2 = Path(tmp) / "nested" / "hw.json"
@@ -426,9 +426,9 @@ class HardwareProfileTests(unittest.TestCase):
                 self.assertEqual(load_profile(p2)["detected_at"], "2026-12-02T00:00:00Z")
             finally:
                 if old_cfg is None:
-                    os.environ.pop("EXCESSION_CONFIG_DIR", None)
+                    os.environ.pop("GENCAI_CONFIG_DIR", None)
                 else:
-                    os.environ["EXCESSION_CONFIG_DIR"] = old_cfg
+                    os.environ["GENCAI_CONFIG_DIR"] = old_cfg
 
     def test_linux_jetson_unified_memory_and_driver_fingerprint_change(self):
         base_files = {

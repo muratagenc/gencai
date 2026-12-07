@@ -4,13 +4,13 @@
 	dh $@
 
 override_dh_auto_install:
-	mkdir -p debian/excession/usr/lib/excession debian/excession/usr/bin
-	cp -a excession examples debian/excession/usr/lib/excession/
-	install -m 0755 packaging/launchpad/debian/exc debian/excession/usr/bin/exc
-	install -Dm0644 packaging/debian/exc.1 debian/excession/usr/share/man/man1/exc.1
-	install -Dm0644 packaging/debian/exc.bash debian/excession/usr/share/bash-completion/completions/exc
-	install -Dm0644 packaging/debian/exc.zsh debian/excession/usr/share/zsh/vendor-completions/_exc
-	install -Dm0644 packaging/debian/exc.fish debian/excession/usr/share/fish/vendor_completions/exc.fish
+	mkdir -p debian/gencai/usr/lib/gencai debian/gencai/usr/bin
+	cp -a gencai examples debian/gencai/usr/lib/gencai/
+	install -m 0755 packaging/launchpad/debian/gencai debian/gencai/usr/bin/gencai
+	install -Dm0644 packaging/debian/gencai.1 debian/gencai/usr/share/man/man1/gencai.1
+	install -Dm0644 packaging/debian/gencai.bash debian/gencai/usr/share/bash-completion/completions/gencai
+	install -Dm0644 packaging/debian/gencai.zsh debian/gencai/usr/share/zsh/vendor-completions/_exc
+	install -Dm0644 packaging/debian/gencai.fish debian/gencai/usr/share/fish/vendor_completions/gencai.fish
 
 override_dh_auto_test:
 	PYTHONPATH=. python3 -m unittest discover -s tests -t .

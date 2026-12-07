@@ -1,6 +1,6 @@
-# Contributing to Excession
+# Contributing to gencai
 
-Excession is created and owned by **Murat A. Genc** ([@muratagenc](https://github.com/muratagenc)) and licensed under **Apache-2.0** ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+gencai is created and owned by **Murat A. Genc** ([@muratagenc](https://github.com/muratagenc)) and licensed under **Apache-2.0** ([LICENSE](LICENSE), [NOTICE](NOTICE)).
 
 ## Current phase (`0.1` — pre-launch, D-029)
 
@@ -9,11 +9,11 @@ Excession is created and owned by **Murat A. Genc** ([@muratagenc](https://githu
 
 ## Running the toolchain and tests locally
 
-Excession requires only **Python 3.10+** and its standard library — no `pip` install is needed (D-017):
+gencai requires only **Python 3.10+** and its standard library — no `pip` install is needed (D-017):
 
 ```bash
-./exc run examples/hello.exc
-./exc run examples/trading_rule.exc
+bin/gencai run examples/hello.gai
+bin/gencai run examples/trading_rule.gai
 python3 -m unittest discover -s tests -t . -v
 ```
 

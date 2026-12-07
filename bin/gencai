@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+# Copyright 2026 Murat A. Genc. Apache-2.0.
+"""Repo launcher for gencai 0.1 (`bin/gencai run|check|explain|hw`, or `bin/gencai FILE.gai`).
+
+Lives in bin/ because the repo root already holds the `gencai/` package folder (D-047).
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from gencai.__main__ import main
+
+if __name__ == "__main__":
+    sys.exit(main())

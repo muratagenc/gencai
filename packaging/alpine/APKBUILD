@@ -1,14 +1,14 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
 # Maintainer: Murat A. Genc <11024858+muratagenc@users.noreply.github.com>
-pkgname=excession
+pkgname=gencai
 pkgver=@VERSION@
 pkgrel=0
 pkgdesc="Statically checked language with exact money and friendly errors"
-url="https://github.com/muratagenc/excession"
+url="https://github.com/muratagenc/gencai"
 arch="noarch"
 license="Apache-2.0"
 depends="python3>=3.10"
-source="$pkgname-$pkgver.tar.gz::https://github.com/muratagenc/excession/archive/refs/tags/v$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://github.com/muratagenc/gencai/archive/refs/tags/v$pkgver.tar.gz"
 # CI replaces SKIP with the source tarball's SHA-512 before publishing.
 sha512sums="SKIP"
 builddir="$srcdir/$pkgname-$pkgver"
@@ -18,11 +18,11 @@ check() {
 }
 
 package() {
-	install -dm755 "$pkgdir/usr/lib/excession" "$pkgdir/usr/bin"
-	cp -a excession examples "$pkgdir/usr/lib/excession/"
-	printf '%s\n' '#!/bin/sh' 'PYTHONPATH="/usr/lib/excession${PYTHONPATH:+:$PYTHONPATH}"' 'export PYTHONPATH' 'exec /usr/bin/python3 -m excession "$@"' > "$pkgdir/usr/bin/exc"
-	chmod 755 "$pkgdir/usr/bin/exc"
+	install -dm755 "$pkgdir/usr/lib/gencai" "$pkgdir/usr/bin"
+	cp -a gencai examples "$pkgdir/usr/lib/gencai/"
+	printf '%s\n' '#!/bin/sh' 'PYTHONPATH="/usr/lib/gencai${PYTHONPATH:+:$PYTHONPATH}"' 'export PYTHONPATH' 'exec /usr/bin/python3 -m gencai "$@"' > "$pkgdir/usr/bin/gencai"
+	chmod 755 "$pkgdir/usr/bin/gencai"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 	install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
-	install -Dm644 packaging/debian/exc.1 "$pkgdir/usr/share/man/man1/exc.1"
+	install -Dm644 packaging/debian/gencai.1 "$pkgdir/usr/share/man/man1/gencai.1"
 }

@@ -1,6 +1,0 @@
-# Copyright 2026 Murat A. Genc. Apache-2.0.
-PackageIdentifier: MuratAGenc.Excession
-PackageVersion: @VERSION@
-DefaultLocale: en-US
-ManifestType: version
-ManifestVersion: 1.9.0

@@ -1,13 +1,16 @@
-# Excession
+# gencai
 
-[![tests](https://github.com/muratagenc/excession/actions/workflows/tests.yml/badge.svg)](https://github.com/muratagenc/excession/actions/workflows/tests.yml)
+[![tests](https://github.com/muratagenc/gencai/actions/workflows/tests.yml/badge.svg)](https://github.com/muratagenc/gencai/actions/workflows/tests.yml)
 ![version](https://img.shields.io/badge/version-0.1-blue)
 ![python](https://img.shields.io/badge/runs%20on-Python%203.10%2B-informational)
 ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 
 Created by **Murat A. Genc** ([@muratagenc](https://github.com/muratagenc)) — creator, owner and lead designer.
 
-**Excession is a new programming language that reads like Python, catches mistakes before your program runs, and
+*gencai was formerly called Excession (renamed 2026-12-07, D-047). The old `exc` command and `.exc` files still work
+for one minor release; see [RENAME.md](RENAME.md).*
+
+**gencai is a new programming language that reads like Python, catches mistakes before your program runs, and
 treats money, percentages and units as real values instead of plain numbers.** It is designed and built in the open
 by a team of AI models from four companies that debate every decision, with Murat making the final call.
 
@@ -19,7 +22,7 @@ by a team of AI models from four companies that debate every decision, with Mura
 
 ## A first look
 
-```excession
+```gencai
 # A trading rule: exact money, percentages, units, and an English-like `if`
 fn buy(qty: Qty[shares], symbol: Str, price: Money[USD])
     let fee = 1% of (price * 3)
@@ -41,26 +44,26 @@ Money is exact decimal (`$0.10 + $0.20` is exactly `$0.30`, never `0.30000000000
 
 ## Mistakes are caught before running — and explained
 
-```excession
+```gencai
 let cash = $500.00
 let position = 3 shares
 print cash + position
 ```
 
 ```text
-error E040: Cannot combine dollars and shares with `+`.  (examples/money.exc:4:7)
+error E040: Cannot combine dollars and shares with `+`.  (examples/money.gai:4:7)
   4 | print cash + position
             ^^^^^^^^^^^^^^^
   Convert or multiply to matching units (such as dollars + dollars) before adding.
   fix:  cash + price * 3
-  help: run `exc explain E040` for details
+  help: run `gencai explain E040` for details
 ```
 
 Every error has a code, points at the exact spot, says what went wrong in plain words, and suggests a fix.
 Typos get a "did you mean":
 
 ```text
-error E010: Unknown name `mesage`. Did you mean `message`?  (examples/typo.exc:3:7)
+error E010: Unknown name `mesage`. Did you mean `message`?  (examples/typo.gai:3:7)
 ```
 
 ---
@@ -70,24 +73,24 @@ error E010: Unknown name `mesage`. Did you mean `message`?  (examples/typo.exc:3
 You need only Python 3.10 or newer — nothing to install with pip.
 
 ```bash
-git clone https://github.com/muratagenc/excession.git
-cd excession
-./exc run examples/hello.exc
-./exc run examples/trading_rule.exc
-./exc check examples/money.exc      # shows the error above
-./exc hw                            # what hardware your machine has
+git clone https://github.com/muratagenc/gencai.git
+cd gencai
+bin/gencai run examples/hello.gai
+bin/gencai run examples/trading_rule.gai
+bin/gencai check examples/money.gai      # shows the error above
+bin/gencai hw                            # what hardware your machine has
 ```
 
-On Windows: `.\exc.cmd run examples\hello.exc` (or `python -m excession run examples/hello.exc`).
+On Windows: `bin\gencai.cmd run examples\hello.gai` (or `python -m gencai run examples/hello.gai`).
 
 ## Install
 
 ```sh
 # Linux and macOS (no sudo)
-curl -fsSL https://raw.githubusercontent.com/muratagenc/excession/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/muratagenc/gencai/main/install.sh | sh
 
 # Windows PowerShell (x64 and ARM64, no admin rights)
-irm https://raw.githubusercontent.com/muratagenc/excession/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/muratagenc/gencai/main/install.ps1 | iex
 ```
 
 Per-OS and per-CPU instructions, checksums, and uninstalling: **[INSTALL.md](INSTALL.md)**.
@@ -119,9 +122,9 @@ The full design is in **[SPEC.md](SPEC.md)**.
 
 | | Status |
 |---|---|
-| Compiler and runner (`exc run`, `exc check`, `exc explain`, JSON errors for tools) | shipped in 0.1 |
+| Compiler and runner (`gencai run`, `gencai check`, `gencai explain`, JSON errors for tools) | shipped in 0.1 |
 | Money, percentages, `shares`/`days` units, English-like trailing `if` | shipped in 0.1 |
-| Hardware check (`exc hw`: CPU, cores, SIMD, RAM, GPU, NPU/TPU) | shipped in 0.1 |
+| Hardware check (`gencai hw`: CPU, cores, SIMD, RAM, GPU, NPU/TPU) | shipped in 0.1 |
 | Installers for Linux, macOS and Windows (x86_64 and ARM64) | shipped in 0.1 |
 | Native packages: apt, Homebrew, winget, Scoop, Chocolatey, Snap, Flatpak, Docker, Nix, PyPI | in progress |
 | First measured benchmarks; parallel loops on all CPU cores | planned (0.1.1) |

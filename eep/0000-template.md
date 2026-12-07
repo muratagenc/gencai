@@ -14,7 +14,7 @@ State which numbered goal(s) in [VISION.md](../VISION.md) this proposal advances
 Cite concrete user bugs, scorecard measurements (`SCORECARD.md`), or peer-reviewed/engineering evidence. Do not rely on adjectives.
 
 ## 3. Specification and golden tests (D-016, D-035)
-Provide the exact grammar/semantics changes and at least two ```` ```excession ```` + ```` ```expect ```` golden pairs to add to [SPEC.md](../SPEC.md).
+Provide the exact grammar/semantics changes and at least two ```` ```gencai ```` + ```` ```expect ```` golden pairs to add to [SPEC.md](../SPEC.md).
 
 ## 4. Error codes and fixes (D-012, D-035)
 List every misuse error code (`ENNN`), plain-English level-0 message (must pass `vocab_ok`), and concrete code fix.

@@ -343,3 +343,20 @@ Switch rule: If a future Windows-on-ARM system ships with discrete non-unified V
 Dissent: gemini initially asked for zero local wheel skips; kimi noted Python 3.12 offline venvs may lack setuptools, so zero skips is enforced in CI while local runs attempt `--no-build-isolation` and report `ran` vs `skipped` explicitly.
 Release: 0.1.
 Status: decided.
+
+## D-046 2026-12-07 rename-1: recommend "Brainzooka" as the new language name
+Decision: Recommend **Brainzooka** (command `bzk`, extension `.bzk`, domain brainzooka.com, tagline "Brainzooka: point it at the problem."); backups 1. Savantron (`svt`), 2. Brainapult (`bpt`). Evidence table and rename plan (not executed) in `debates/rename-1-decision.md`.
+Why: All three pass PyPI/npm/crates/GitHub-user/RDAP (.com/.dev/.ai) lookups run 2026-12-07; Brainzooka best fits Murat's "aggressive, funny, memorable" brief. Smartillery fails: GitHub org "Smartillery" exists since 2014. `brz` rejected (Breezy VCS command).
+Switch rule: If USPTO/EUIPO/TÜRKPATENT shows a software-class (9/42) mark for "Brandzooka" or "BrainZooka", switch to Savantron.
+Dissent: gemini preferred Smartillery and flagged a "BrainZooka" trivia game; haiku flagged Brandzooka (ad-tech) as confusion risk.
+Release: 0.2 (rename not executed; Murat has final say).
+Status: decided.
+
+## D-047 2026-12-07 rename: the language is now **gencai** (Murat's final decision)
+Decision: Murat chose the name **gencai** ("no more debate, gencai it is"); it replaces D-046's Brainzooka recommendation. Command `gencai`, extension `.gai`, Python package `gencai`, launchers `bin/gencai`/`bin/gencai.cmd`, PyPI name `gencai`, repo (to rename) `muratagenc/gencai`.
+Compatibility (one minor release, removed in 0.3.0): `excession` package shim (DeprecationWarning, same module objects), `exc` command and `.exc` files run with a one-line stderr note (suppressed in JSON mode), `EXCESSION_*` env vars and old config/data folders read as fallbacks, installers upgrade/uninstall old managed `exc` launchers.
+Evidence: 2026-12-07 lookups: PyPI/npm/crates `gencai` 404 (free); gencai.com taken; gencai.dev/.org/.ai free. Built by the team in rename-3 (debates/rename-3-brief.md, logs/rename-3.log; Murat then stopped the team and Claude Code finished it). Tests: 100 pass, incl. tests/test_rename_gate.py and tests/test_rename_compat.py.
+Not done (needs Murat): GitHub repo rename, PyPI/store publishing (new store IDs; old Excession IDs to deprecate by hand), domain purchase.
+Credit unchanged: Murat A. Genc (@muratagenc), creator, owner and lead designer.
+Release: 0.2.
+Status: decided.

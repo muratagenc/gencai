@@ -1,7 +1,7 @@
 exit: 1
-error E040: Cannot combine dollars and shares with `+`.  (examples/money.exc:4:7)
+error E040: Cannot combine dollars and shares with `+`.  (examples/money.gai:4:7)
   4 | print cash + position
             ^^^^^^^^^^^^^^^
   Convert or multiply to matching units (such as dollars + dollars) before adding.
   fix:  cash + price * 3
-  help: run `exc explain E040` for details
+  help: run `gencai explain E040` for details

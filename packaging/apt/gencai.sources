@@ -1,0 +1,6 @@
+Types: deb
+URIs: https://muratagenc.github.io/gencai/apt
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/gencai-archive-keyring.gpg
+Architectures: amd64 arm64 all

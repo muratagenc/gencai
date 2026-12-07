@@ -5,9 +5,9 @@ requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "excession"
+name = "gencai"
 version = "0.1.0"
-description = "Excession programming language toolchain (Python 3.10+ standard library only)"
+description = "gencai programming language toolchain (Python 3.10+ standard library only)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -32,12 +32,13 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/muratagenc/excession"
-Repository = "https://github.com/muratagenc/excession"
-Issues = "https://github.com/muratagenc/excession/issues"
+Homepage = "https://github.com/muratagenc/gencai"
+Repository = "https://github.com/muratagenc/gencai"
+Issues = "https://github.com/muratagenc/gencai/issues"
 
 [project.scripts]
-exc = "excession.__main__:main"
+gencai = "gencai.__main__:main"
+exc = "gencai.__main__:main_exc"  # deprecated alias (D-047)
 
 [tool.setuptools.packages.find]
-include = ["excession*"]
+include = ["gencai*", "excession*"]  # excession = deprecated shim (D-047)  # rename-compat

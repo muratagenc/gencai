@@ -1,6 +1,6 @@
 # Governance
 
-Excession is created and owned by **Murat A. Genc** ([@muratagenc](https://github.com/muratagenc)).
+gencai is created and owned by **Murat A. Genc** ([@muratagenc](https://github.com/muratagenc)).
 
 ## Decision model (D-029)
 
@@ -10,10 +10,10 @@ Excession is created and owned by **Murat A. Genc** ([@muratagenc](https://githu
 
 ## Proposals (EEPs)
 
-Significant language or toolchain changes use an Excession Enhancement Proposal based on [eep/0000-template.md](eep/0000-template.md) and must satisfy the feature-admission gate (D-035).
+Significant language or toolchain changes use an gencai Enhancement Proposal based on [eep/0000-template.md](eep/0000-template.md) and must satisfy the feature-admission gate (D-035).
 
 ## Evolution triggers (D-029)
 
-- **Steering council:** Evaluated at Core `1.0` or once Excession has ≥ 3 independent active human maintainers across ≥ 2 organizations.
+- **Steering council:** Evaluated at Core `1.0` or once gencai has ≥ 3 independent active human maintainers across ≥ 2 organizations.
 - **Independent foundation:** Evaluated only if external institutional sponsors or trademark-stewardship needs justify formal incorporation.
 - **Succession:** If the lead is unable to continue maintaining the project, Apache-2.0 licensing ensures the codebase and conformance suite remain freely forkable and maintainable by designated core contributors named in `AUTHORS.md`.

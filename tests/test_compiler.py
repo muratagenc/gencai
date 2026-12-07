@@ -6,8 +6,8 @@ import random
 import unittest
 from decimal import Decimal
 
-from excession.compiler import run_source
-from excession.money import Money, split_money
+from gencai.compiler import run_source
+from gencai.money import Money, split_money
 
 
 class CompilerAndRuntimeTests(unittest.TestCase):
@@ -26,22 +26,22 @@ print snap.tags.length()
 print a.balance
 print a.tags.length()
 """
-        res = run_source(src, "val.exc", capture_stdout=True)
+        res = run_source(src, "val.gai", capture_stdout=True)
         self.assertTrue(res.ok, res.render_errors())
         self.assertEqual(res.stdout.splitlines(), ["$100.00", "1", "$250.00", "2"])
 
     def test_int64_min_boundary_and_overflow(self):
         ok_src = "let x = -9223372036854775808\nprint x\n"
-        res = run_source(ok_src, "min.exc", capture_stdout=True)
+        res = run_source(ok_src, "min.gai", capture_stdout=True)
         self.assertTrue(res.ok, res.render_errors())
         self.assertEqual(res.stdout.strip(), "-9223372036854775808")
 
         ovf_src = "var x = -9223372036854775808\nx = x - 1\n"
-        res2 = run_source(ovf_src, "ovf.exc", capture_stdout=True)
+        res2 = run_source(ovf_src, "ovf.gai", capture_stdout=True)
         self.assertFalse(res2.ok)
         self.assertEqual(res2.diagnostics[0].code, "E030")
         rendered = res2.render_errors()
-        self.assertIn("ovf.exc:2:", rendered)
+        self.assertIn("ovf.gai:2:", rendered)
         self.assertNotIn("Traceback", rendered)
         self.assertNotIn(".py", rendered)
 
@@ -50,7 +50,7 @@ print a.tags.length()
             ("neg_min", "let x = -9223372036854775808\nprint(-x)\n"),
             ("div_min", "let x = -9223372036854775808\nprint x div -1\n"),
         ):
-            r = run_source(bad_src, f"{label}.exc", capture_stdout=True)
+            r = run_source(bad_src, f"{label}.gai", capture_stdout=True)
             self.assertFalse(r.ok, f"{label} should overflow with E030")
             self.assertEqual(r.diagnostics[0].code, "E030", label)
             self.assertNotIn("Traceback", r.render_errors())
@@ -58,7 +58,7 @@ print a.tags.length()
     def test_error_catalog_covers_all_spec_and_scorecard_codes(self):
         import re
         from pathlib import Path
-        from excession.diagnostics import ERROR_CATALOG, format_explain
+        from gencai.diagnostics import ERROR_CATALOG, format_explain
 
         root = Path(__file__).resolve().parents[1]
         referenced: set[str] = set()
@@ -75,24 +75,24 @@ print a.tags.length()
 
     def test_python_interop_runtime_error_is_source_mapped(self):
         src = 'use python "math"\nlet v = math.sqrt(-1.0)\nprint v\n'
-        res = run_source(src, "interop_err.exc", capture_stdout=True)
+        res = run_source(src, "interop_err.gai", capture_stdout=True)
         self.assertFalse(res.ok)
         self.assertEqual(res.diagnostics[0].code, "E051")
         rendered = res.render_errors()
-        self.assertIn("interop_err.exc:2:", rendered)
+        self.assertIn("interop_err.gai:2:", rendered)
         self.assertNotIn("Traceback", rendered)
         self.assertNotIn(".py", rendered)
 
     def test_transient_any_check_catches_mismatch_e052(self):
         src = 'use python "math"\nlet n: Int = math.sqrt(2.0)\nprint n\n'
-        res = run_source(src, "any_err.exc", capture_stdout=True)
+        res = run_source(src, "any_err.gai", capture_stdout=True)
         self.assertFalse(res.ok)
         self.assertEqual(res.diagnostics[0].code, "E052")
         self.assertNotIn("Traceback", res.render_errors())
 
     def test_python_keyword_variable_name_is_safe(self):
         src = "let class = 42\nprint class\n"
-        res = run_source(src, "kw.exc", capture_stdout=True)
+        res = run_source(src, "kw.gai", capture_stdout=True)
         self.assertTrue(res.ok, res.render_errors())
         self.assertEqual(res.stdout.strip(), "42")
 
@@ -110,7 +110,7 @@ while i <= 5
 print fact(5)
 print total
 """
-        res = run_source(src, "rec.exc", capture_stdout=True)
+        res = run_source(src, "rec.gai", capture_stdout=True)
         self.assertTrue(res.ok, res.render_errors())
         self.assertEqual(res.stdout.splitlines(), ["120", "15"])
 
@@ -147,20 +147,20 @@ print total
 
     def test_named_function_arguments_reorder_correctly(self):
         src = "fn sub(a, b)\n    return a - b\nprint sub(b: 3, a: 10)\n"
-        res = run_source(src, "named.exc", capture_stdout=True)
+        res = run_source(src, "named.gai", capture_stdout=True)
         self.assertTrue(res.ok, res.render_errors())
         self.assertEqual(res.stdout.strip(), "7")
 
     def test_quantity_int64_overflow_emits_e030(self):
         src = "let big = 9223372036854775807 shares\nprint big + 1 shares\n"
-        res = run_source(src, "qty_ovf.exc", capture_stdout=True)
+        res = run_source(src, "qty_ovf.gai", capture_stdout=True)
         self.assertFalse(res.ok)
         self.assertEqual(res.diagnostics[0].code, "E030")
         self.assertNotIn("Traceback", res.render_errors())
 
     def test_string_index_out_of_range_says_text(self):
         src = 'let s = "abc"\nprint s[5]\n'
-        res = run_source(src, "str_idx.exc", capture_stdout=True)
+        res = run_source(src, "str_idx.gai", capture_stdout=True)
         self.assertFalse(res.ok)
         self.assertEqual(res.diagnostics[0].code, "E050")
         self.assertIn("text", res.diagnostics[0].message)
@@ -196,7 +196,7 @@ print boxes[0].tags.length()
 print boxes_snap[0].v
 print boxes_snap[0].tags.length()
 """
-        res = run_source(src, "nested_mut.exc", capture_stdout=True)
+        res = run_source(src, "nested_mut.gai", capture_stdout=True)
         self.assertTrue(res.ok, res.render_errors())
         self.assertEqual(
             res.stdout.splitlines(),
@@ -221,14 +221,14 @@ print boxes_snap[0].tags.length()
         ]
         for label, bad_src in cases:
             with self.subTest(boundary=label):
-                res = run_source(bad_src, f"{label}.exc", capture_stdout=True)
+                res = run_source(bad_src, f"{label}.gai", capture_stdout=True)
                 self.assertFalse(res.ok, f"{label} should fail with E052")
                 self.assertEqual(res.diagnostics[0].code, "E052", res.render_errors())
                 self.assertNotIn("Traceback", res.render_errors())
 
         # Valid Python list crossing into List[Int] succeeds and works as ExcList.
         ok_src = 'use python "json"\nlet xs: List[Int] = json.loads("[10, 20, 30]")\nprint xs.length()\nprint xs[1]\n'
-        ok_res = run_source(ok_src, "json_ok.exc", capture_stdout=True)
+        ok_res = run_source(ok_src, "json_ok.gai", capture_stdout=True)
         self.assertTrue(ok_res.ok, ok_res.render_errors())
         self.assertEqual(ok_res.stdout.splitlines(), ["3", "20"])
 
@@ -244,36 +244,36 @@ print r.class
 print r.def
 print r
 """
-        res = run_source(src, "rec_kw.exc", capture_stdout=True)
+        res = run_source(src, "rec_kw.gai", capture_stdout=True)
         self.assertTrue(res.ok, res.render_errors())
         self.assertEqual(res.stdout.splitlines(), ["7", "ok", "Rule(class: 7, def: ok)"])
 
     def test_in_range_int_literal_elides_check_and_preserves_overflow_timing(self):
         import ast
-        from excession.checker import check
-        from excession.codegen import generate_python_ast
-        from excession.parser import parse
+        from gencai.checker import check
+        from gencai.codegen import generate_python_ast
+        from gencai.parser import parse
 
         in_range_src = "let a = 42\nlet b = -9223372036854775808\nlet c = 3 shares\nprint a\nprint b\nprint c\n"
-        _stream, program = parse(in_range_src, "lit.exc")
+        _stream, program = parse(in_range_src, "lit.gai")
         mod = generate_python_ast(check(program, in_range_src))
         dumped = ast.dump(mod)
         self.assertNotIn("_exc_check_i64", dumped)
 
-        ok = run_source(in_range_src, "lit.exc", capture_stdout=True)
+        ok = run_source(in_range_src, "lit.gai", capture_stdout=True)
         self.assertTrue(ok.ok, ok.render_errors())
         self.assertEqual(ok.stdout.splitlines(), ["42", "-9223372036854775808", "3 shares"])
 
         # D-043: out-of-range literal retains runtime E030 timing so earlier side effects are not suppressed.
         ovf_src = 'print "before"\nlet x = 9223372036854775808\nprint x\n'
-        ovf = run_source(ovf_src, "lit_ovf.exc", capture_stdout=True)
+        ovf = run_source(ovf_src, "lit_ovf.gai", capture_stdout=True)
         self.assertFalse(ovf.ok)
         self.assertEqual(ovf.diagnostics[0].code, "E030")
         self.assertEqual(ovf.stdout.splitlines(), ["before"])
 
     def test_percent_of_int_promotes_to_float(self):
         src = "let n = 200\nprint 5% of n\nprint 5% of 3\n"
-        res = run_source(src, "pct_int.exc", capture_stdout=True)
+        res = run_source(src, "pct_int.gai", capture_stdout=True)
         self.assertTrue(res.ok, res.render_errors())
         self.assertEqual(res.stdout.splitlines(), ["10.0", "0.15"])
 

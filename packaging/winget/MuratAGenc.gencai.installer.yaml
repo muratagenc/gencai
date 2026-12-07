@@ -1,0 +1,21 @@
+# Copyright 2026 Murat A. Genc. Apache-2.0.
+PackageIdentifier: MuratAGenc.gencai
+PackageVersion: @VERSION@
+InstallerType: zip
+NestedInstallerType: portable
+ReleaseDate: 2026-12-02
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/muratagenc/gencai/releases/download/v@VERSION@/exc-v@VERSION@-windows-x64.zip
+    InstallerSha256: @WINDOWS_X64_SHA256@
+    NestedInstallerFiles:
+      - RelativeFilePath: exc-v@VERSION@-windows-x64/gencai.exe
+        PortableCommandAlias: gencai
+  - Architecture: arm64
+    InstallerUrl: https://github.com/muratagenc/gencai/releases/download/v@VERSION@/exc-v@VERSION@-windows-arm64.zip
+    InstallerSha256: @WINDOWS_ARM64_SHA256@
+    NestedInstallerFiles:
+      - RelativeFilePath: exc-v@VERSION@-windows-arm64/gencai.exe
+        PortableCommandAlias: gencai
+ManifestType: installer
+ManifestVersion: 1.9.0

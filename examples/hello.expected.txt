@@ -1,2 +1,2 @@
 exit: 0
-Hello from Excession 0.1!
+Hello from gencai 0.1!

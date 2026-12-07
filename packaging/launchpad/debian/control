@@ -1,15 +1,19 @@
-Source: excession
+Source: gencai
 Section: interpreters
 Priority: optional
 Maintainer: Murat A. Genc <11024858+muratagenc@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13), python3 (>= 3.10)
 Standards-Version: 4.7.0
-Homepage: https://github.com/muratagenc/excession
+Homepage: https://github.com/muratagenc/gencai
 Rules-Requires-Root: no
 
-Package: excession
+Package: gencai
 Architecture: all
 Depends: ${misc:Depends}, python3 (>= 3.10)
-Description: Excession programming language toolchain
+# rename-compat (D-047): take over from the pre-rename packages
+Replaces: excession, python3-excession
+# rename-compat
+Breaks: excession, python3-excession
+Description: gencai programming language toolchain
  Statically checked language with exact decimal money, friendly diagnostics,
- Python interop, and the exc hardware profiler.
+ Python interop, and the gencai hardware profiler.

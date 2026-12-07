@@ -1,6 +1,0 @@
-Types: deb
-URIs: https://muratagenc.github.io/excession/apt
-Suites: stable
-Components: main
-Signed-By: /usr/share/keyrings/excession-archive-keyring.gpg
-Architectures: amd64 arm64 all

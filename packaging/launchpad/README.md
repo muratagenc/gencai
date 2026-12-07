@@ -8,9 +8,9 @@ From that root:
 
 ```sh
 sudo apt install debhelper devscripts dput
-lintian --pedantic excession_*.changes   # local binary/source review
+lintian --pedantic gencai_*.changes   # local binary/source review
 debuild -S -sa                            # sign only with Murat's enrolled Launchpad key
-dput ppa:muratagenc/excession ../excession_*_source.changes
+dput ppa:muratagenc/gencai ../gencai_*_source.changes
 ```
 
 A successful `dput` means **submitted**, not published or accepted. Launchpad must still

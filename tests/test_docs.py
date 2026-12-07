@@ -2,7 +2,7 @@
 """Executable-doc and decision-mandate gates (D-016, Murat 2026-12-02):
 - No open/pending/needs-Murat markers in public docs.
 - Every D-NNN has Decision, Why, Status: decided; mandated decisions have a Switch rule.
-- Every ```excession block in SPEC.md is paired with ```expect; >=10 0.1 examples; D-002 & D-033 sections present.
+- Every ```gencai block in SPEC.md is paired with ```expect; >=10 0.1 examples; D-002 & D-033 sections present.
 - SCORECARD.md has >=10 seeded records with all fields and §4b extended rows.
 - FEATURES.md has every row (>=123) filled with a non-empty status.
 - ROADMAP.md places all 14 VISION goals and has a dedicated concurrency track.
@@ -58,13 +58,13 @@ class DecisionGate(unittest.TestCase):
 
     def test_spec_executable_doc_contract(self):
         spec = (ROOT / "SPEC.md").read_text(encoding="utf-8")
-        # Ignore prose backtick mentions like ```` ```excession ````
-        exc_blocks = re.findall(r"(?m)^```excession\n.*?^```$", spec, re.S)
-        pairs = re.findall(r"(?m)^```excession\n.*?^```\n^```expect\n(.*?)^```$", spec, re.S)
+        # Ignore prose backtick mentions like ```` ```gencai ````
+        exc_blocks = re.findall(r"(?m)^```gencai\n.*?^```$", spec, re.S)
+        pairs = re.findall(r"(?m)^```gencai\n.*?^```\n^```expect\n(.*?)^```$", spec, re.S)
         self.assertEqual(
             len(exc_blocks),
             len(pairs),
-            "every ```excession block in SPEC.md must be directly followed by ```expect (D-016)",
+            "every ```gencai block in SPEC.md must be directly followed by ```expect (D-016)",
         )
         since_01 = 0
         for exp in pairs:
@@ -78,7 +78,7 @@ class DecisionGate(unittest.TestCase):
         sec = spec.split("### D-002 golden examples", 1)
         self.assertEqual(len(sec), 2, "SPEC.md needs a '### D-002 golden examples' section")
         chunk = re.split(r"\n###? ", sec[1], maxsplit=1)[0]
-        pairs = re.findall(r"(?m)^```excession\n.*?^```\n^```expect\n(.*?)^```$", chunk, re.S)
+        pairs = re.findall(r"(?m)^```gencai\n.*?^```\n^```expect\n(.*?)^```$", chunk, re.S)
         self.assertGreaterEqual(len(pairs), 3)
         for exp in pairs:
             self.assertRegex(exp, r"^since: 0\.\d+\n(out:|error: E\d{3})")
@@ -88,7 +88,7 @@ class DecisionGate(unittest.TestCase):
         sec = spec.split("### D-033 value semantics golden examples", 1)
         self.assertEqual(len(sec), 2, "SPEC.md needs a '### D-033 value semantics golden examples' section")
         chunk = re.split(r"\n###? ", sec[1], maxsplit=1)[0]
-        pairs = re.findall(r"(?m)^```excession\n.*?^```\n^```expect\n(.*?)^```$", chunk, re.S)
+        pairs = re.findall(r"(?m)^```gencai\n.*?^```\n^```expect\n(.*?)^```$", chunk, re.S)
         self.assertEqual(len(pairs), 3, "D-033 needs 3 value-semantics golden tests (P0-2)")
         for exp in pairs:
             self.assertRegex(exp, r"^since: 0\.1\nout:")

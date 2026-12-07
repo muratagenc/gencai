@@ -1,0 +1,3 @@
+# Hello world in gencai 0.1
+let who = "gencai"
+print "Hello from {who} 0.1!"

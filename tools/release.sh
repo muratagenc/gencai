@@ -31,14 +31,14 @@ git diff --quiet && git diff --cached --quiet || { printf 'Working tree is not c
 if git rev-parse "refs/tags/v$VERSION" >/dev/null 2>&1; then
     printf 'Tag v%s already exists.\n' "$VERSION" >&2; exit 1
 fi
-python3 -m excession.packaging bump-version "$VERSION"
+python3 -m gencai.packaging bump-version "$VERSION"
 printf '%s\n' 'Version-source diff to be committed:'
-git diff -- excession/__init__.py pyproject.toml
+git diff -- gencai/__init__.py pyproject.toml
 python3 -m unittest discover -s tests -t .
-git add excession/__init__.py pyproject.toml
+git add gencai/__init__.py pyproject.toml
 # The version may already be X.Y.Z (first release): then there is nothing to commit, tag HEAD as it is.
-git diff --cached --quiet || git commit -m "Release Excession $VERSION"
-git tag -a "v$VERSION" -m "Excession $VERSION"
+git diff --cached --quiet || git commit -m "Release gencai $VERSION"
+git tag -a "v$VERSION" -m "gencai $VERSION"
 # If this push fails no tag has been sent. If the tag push fails, rerun only the final command after review.
 git push origin HEAD
 git push origin "refs/tags/v$VERSION"

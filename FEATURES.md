@@ -11,19 +11,19 @@ Status column (filled by plan-1, 2026-12-02): `0.1` / `0.1.1` / `0.2` / `0.3` / 
 | # | feature | from | status |
 |---|---|---|---|
 | 1 | Indentation-based blocks | ISWIM, ABC, Python, Haskell | adopt in 0.1 (4 spaces, no colon, tabs = E002; explicit-end skin in 0.8) |
-| 2 | Keyword-light, readable syntax; one canonical form + formatter | ABC, Python, Go (gofmt) | adopt in 0.1 (canonical syntax) / 0.2 (`exc fmt`, zero options, D-002/D-024) |
+| 2 | Keyword-light, readable syntax; one canonical form + formatter | ABC, Python, Go (gofmt) | adopt in 0.1 (canonical syntax) / 0.2 (`gencai fmt`, zero options, D-002/D-024) |
 | 3 | English-like statements (restricted, unambiguous) | COBOL, HyperTalk, AppleScript, Inform 7 | restricted in 0.1 (trailing `if`) / 0.2 (closed label set `of..per`, no free word order, D-002) |
 | 4 | Expression-oriented (if/blocks return values) | Lisp, ML, Rust, Ruby | restricted in 0.2 (`if` and `match` expressions; statements stay distinct to keep trailing `if` unambiguous) |
 | 5 | String interpolation and raw/multiline strings | Perl, Ruby, Python f-strings | adopt in 0.1 (interpolation `"{expr}"`) / 0.2 (raw and multiline strings) |
 | 6 | Named and default arguments | Smalltalk keywords, Ada, Python | adopt in 0.1 (named record/call args `x: 3.0`) / 0.2 (defaults and phrase labels) |
-| 7 | Pipelines / method chaining (`x \|> f \|> g`) | Unix shell, F#, Elixir | restricted in 0.4 (UFCS method chaining; `exc fmt` canonicalizes; no separate `\|>` synonym) |
+| 7 | Pipelines / method chaining (`x \|> f \|> g`) | Unix shell, F#, Elixir | restricted in 0.4 (UFCS method chaining; `gencai fmt` canonicalizes; no separate `\|>` synonym) |
 | 8 | Comprehensions | SETL, Haskell, Python | adopt in 0.2 (list comprehensions) / 0.5 (query comprehensions, #46) |
 | 9 | Ranges and slicing | Pascal, APL, Python | adopt in 0.1 (`..` inclusive, `..<` exclusive ranges) / 0.2 (slicing) |
 | 10 | Pattern matching and destructuring | ML, Prolog, Erlang, Rust | adopt in 0.2 (exhaustive `match` on variants/tuples/records) |
 | 11 | Literals for money, units, %, dates, durations | COBOL PICTURE, F# units of measure | adopt in 0.1 (`$` USD, `% of`, `shares`/`days`) / 0.2 (full currencies, units, dates, durations) |
 | 12 | Localized / multilingual keywords for learners | Hedy, Scratch, Citrine | restricted in 0.8 (reversible skins over canonical English token stream: es, tr, hi; D-021) |
 | 13 | Gradual syntax levels for learners | Hedy, Racket teaching languages | restricted in 0.1 (dial levels 0–3 restrict allowed constructs and error vocabulary; D-012) |
-| 14 | Literate programming / executable docs | Knuth WEB, Jupyter, Rust doctests | adopt in 0.1 (SPEC `excession`/`expect` golden docs, D-016) / 0.4 (`exc doc` doctests) |
+| 14 | Literate programming / executable docs | Knuth WEB, Jupyter, Rust doctests | adopt in 0.1 (SPEC `gencai`/`expect` golden docs, D-016) / 0.4 (`gencai doc` doctests) |
 
 ## 2. Types and correctness
 | # | feature | from | status |
@@ -39,7 +39,7 @@ Status column (filled by plan-1, 2026-12-02): `0.1` / `0.1.1` / `0.2` / `0.3` / 
 | 23 | Flow-sensitive narrowing | TypeScript, Kotlin smart casts | adopt in 0.2 (narrowing in `if`/`match` guards and `Option`/`Result` checks) |
 | 24 | Refinement / range types (`1..100`) | Pascal subranges, Ada, Liquid Haskell | adopt in 0.4 (runtime-checked range types) / 0.7 (statically proved in `mode certified`) |
 | 25 | Units of measure in types | F#, Fortress | adopt in 0.1 (`Qty[shares]`, `Duration[days]`, E040) / 0.2 (general dimensional units + user `unit` types) |
-| 26 | Design by contract (pre/post/invariants) | Eiffel, Ada/SPARK, Dafny | adopt in 0.2 (runtime `requires`/`ensures` with switch) / 0.7 (SMT-proved in `exc prove`) |
+| 26 | Design by contract (pre/post/invariants) | Eiffel, Ada/SPARK, Dafny | adopt in 0.2 (runtime `requires`/`ensures` with switch) / 0.7 (SMT-proved in `gencai prove`) |
 | 27 | Dependent types / proofs (optional) | Coq, Agda, Idris, Lean | later 1.x (restricted SMT ghost specs and proof obligations via optional solver; full dependent types avoided to protect learnability) |
 | 28 | Linear / affine types (use-once resources) | Clean, Rust, Linear Haskell, quantum PLs | adopt in 0.6 (Track Q: linear `resource` types for `Qubit`, `File`, `GpuBuffer`; explicit `discard`, D-020) |
 | 29 | Effect tracking (IO, network, money, AI, random) | Koka, Eff, Unison abilities, Haskell IO | restricted in 0.2 (fixed inferred effect set, required on Level-1 public signatures; no user-defined handlers in 0.x, D-011) |
@@ -79,10 +79,10 @@ Status column (filled by plan-1, 2026-12-02): `0.1` / `0.1.1` / `0.2` / `0.3` / 
 | 55 | Arenas / regions | ML Kit, Cyclone, Zig allocators | adopt in 0.3 (`Arena[T]` for cyclic/graph structures without GC, D-010) |
 | 56 | Explicit allocators, no hidden allocation | Zig, C | restricted in 0.7 (Track C `mode certified`: static pre-init allocation, zero heap after init, D-021) |
 | 57 | Zero-cost abstractions, monomorphization | C++, Rust | adopt in 0.3 (monomorphized mid-level IR → C, D-023) |
-| 58 | Inline assembly / intrinsics (unsafe) | C, C++, Rust | restricted in 0.3 (C `extern fn` and intrinsics inside `unsafe` blocks; audited via `exc check --unsafe`) |
+| 58 | Inline assembly / intrinsics (unsafe) | C, C++, Rust | restricted in 0.3 (C `extern fn` and intrinsics inside `unsafe` blocks; audited via `gencai check --unsafe`) |
 | 59 | Control of data layout (structs-of-arrays) | C, Jai, Zig | adopt in 0.5 (Track A SoA layout for `Array[Record]`) + 0.3 (`extern struct`, #126) |
 | 60 | Tiered execution: interpreter → JIT → AOT | Smalltalk, Self, Java HotSpot, Julia | restricted in 0.3 (Python dev tier + C AOT tier; JIT deferred to 1.x only if scorecard shows AOT gap, D-023) |
-| 61 | Profile-guided optimization | GCC/LLVM PGO, HotSpot | adopt in 0.5 (`exc build --pgo` driving C compiler PGO) |
+| 61 | Profile-guided optimization | GCC/LLVM PGO, HotSpot | adopt in 0.5 (`gencai build --pgo` driving C compiler PGO) |
 | 62 | Tail calls | Scheme, ML | restricted in 0.3 (guaranteed self-tail-call lowering to C loops; general mutual TCO in 1.x if needed) |
 
 ## 5. Concurrency, parallelism, distribution
@@ -94,7 +94,7 @@ Status column (filled by plan-1, 2026-12-02): `0.1` / `0.1.1` / `0.2` / `0.3` / 
 | 66 | Actors and supervision trees ("let it crash") | Erlang/OTP, Akka, Pony | adopt in 0.5 (Track A: `supervise` restart policies over isolated value-passing processes, D-022) |
 | 67 | async/await and structured concurrency | C#, Python, Kotlin, Swift, Trio | restricted in 0.2 (structured `scope`/`spawn` + effect-driven suspension; no `async`/`await` function colouring, D-022) |
 | 68 | Parallel loops, map/reduce, work-stealing | Cilk, OpenMP, Rayon, Chapel `forall` | adopt in 0.1.1 (pure `par` over Python processes, D-038) / 0.3 (C work-stealing pool) |
-| 69 | SIMD / vector types | Fortran vectorization, C intrinsics, Mojo SIMD | adopt in 0.3 (auto-vectorized SIMD multiversioning via `exc hw`) / 0.5 (explicit `Vec[T, n]`) |
+| 69 | SIMD / vector types | Fortran vectorization, C intrinsics, Mojo SIMD | adopt in 0.3 (auto-vectorized SIMD multiversioning via `gencai hw`) / 0.5 (explicit `Vec[T, n]`) |
 | 70 | GPU/TPU kernels from high-level code | CUDA, Triton, JAX/XLA, Julia CUDA.jl, Mojo | restricted in 0.5 (Track A: pure `Array[T]` IR → `jax.lax`/`jax.numpy` via `jax.jit`/`jax.export` + PJRT cost-model placement, D-019/D-023; portable StableHLO bytecode/IREE in 1.x) |
 | 71 | Software transactional memory | Haskell STM, Clojure refs | later 1.x (`atomic` transactions restricted to `Shared[T]` cells; no side effects inside transactions) |
 | 72 | Distributed processes, location transparency | Erlang, Chapel locales, Unison | later 1.x (same API as 0.5 supervised processes extended across nodes, D-022) |
@@ -104,45 +104,45 @@ Status column (filled by plan-1, 2026-12-02): `0.1` / `0.1.1` / `0.2` / `0.3` / 
 ## 6. Interop and platforms
 | # | feature | from | status |
 |---|---|---|---|
-| 75 | Call Python libraries | Mojo, Julia PyCall, PyO3 | adopt in 0.1 (`use python` with `Any` checks + source maps, D-013) / 0.4 (`exc build --wheel`, D-034) |
+| 75 | Call Python libraries | Mojo, Julia PyCall, PyO3 | adopt in 0.1 (`use python` with `Any` checks + source maps, D-013) / 0.4 (`gencai build --wheel`, D-034) |
 | 76 | Call C (and C++) directly | Zig `@cImport`, Swift, Nim | adopt in 0.3 (C `extern fn` in `unsafe`) / 0.5 (C header import `use c`) / 1.x (C++, D-034) |
 | 77 | Run on existing platforms (JVM, BEAM, JS) | Kotlin, Elixir, Gleam, TypeScript | superseded by #75 and #78 (Python ecosystem + WebAssembly/WASI cover scripting, web, and server reach without maintaining 3 VM backends) |
 | 78 | WebAssembly / browser target | Rust, Go, Zig | adopt in 0.4 (Pyodide browser playground) / 0.5 (native C → `wasm32-wasi` via clang) |
 | 79 | Embedded / microcontrollers | C, Ada, Rust embedded, MicroPython | adopt in 0.7 (Track C `mode certified` zero-heap C output targeting microcontrollers) |
-| 80 | Embeddable as a scripting language | Lua, Tcl | later 1.x (C embedding API around the Excession runtime) |
+| 80 | Embeddable as a scripting language | Lua, Tcl | later 1.x (C embedding API around the gencai runtime) |
 | 81 | Quantum kernels (OpenQASM 3 / QIR) | Q#, Qiskit, Guppy, CUDA-Q | adopt in 0.6 (Track Q: OpenQASM 3 + QIR Base, D-020) / 1.x (QIR Adaptive) |
-| 82 | Cross-compilation to every OS/CPU | Go, Zig | adopt in 0.1 (CI 6-platform binaries + pure wheel) / 0.5 (`exc build --target` via `zig cc`/clang) |
+| 82 | Cross-compilation to every OS/CPU | Go, Zig | adopt in 0.1 (CI 6-platform binaries + pure wheel) / 0.5 (`gencai build --target` via `zig cc`/clang) |
 
 ## 7. Tooling and developer experience
 | # | feature | from | status |
 |---|---|---|---|
-| 83 | Friendly error messages with fixes, `explain` | Elm, Rust | adopt in 0.1 (level-checked plain English + caret + concrete fix + `exc explain`, D-012) |
-| 84 | Machine-readable errors + safe auto-fix | rustc JSON + `cargo fix` | adopt in 0.1 (`exc check --format=json` with applicability, D-025) / 0.4 (`exc fix`, D-031) |
-| 85 | REPL and live programming | Lisp, Smalltalk, Python | adopt in 0.2 (`exc repl`) / 1.x (live hot-reload) |
+| 83 | Friendly error messages with fixes, `explain` | Elm, Rust | adopt in 0.1 (level-checked plain English + caret + concrete fix + `gencai explain`, D-012) |
+| 84 | Machine-readable errors + safe auto-fix | rustc JSON + `cargo fix` | adopt in 0.1 (`gencai check --format=json` with applicability, D-025) / 0.4 (`gencai fix`, D-031) |
+| 85 | REPL and live programming | Lisp, Smalltalk, Python | adopt in 0.2 (`gencai repl`) / 1.x (live hot-reload) |
 | 86 | Hot code reloading | Erlang, Smalltalk | later 1.x (module reload for supervised processes) |
-| 87 | Notebooks | Mathematica, Jupyter | restricted in 0.4 (optional Jupyter kernel package built on `exc repl`, outside stdlib core) |
-| 88 | Language server (editor support) | rust-analyzer, gleam | adopt in 0.4 (built-in `exc lsp` via stdlib JSON-RPC + VS Code extension) |
-| 89 | Formatter | gofmt, rustfmt, black | adopt in 0.2 (`exc fmt`, zero options, over 0.1 lossless token stream, D-024) |
-| 90 | Package manager + lockfile + registry | CPAN, npm, cargo, uv | restricted in 0.4 (`exc.toml` + `exc.lock.json` + git deps + PyPI wheels; own registry only if >200 packages, D-028) |
-| 91 | Built-in test runner, doctests, property tests | Rust, Python, QuickCheck (Haskell) | adopt in 0.2 (`exc test`) / 0.4 (doctests + property tests) |
-| 92 | Benchmark harness | Go testing.B, criterion | adopt in 0.3 (`exc bench` implementing Kalibera–Jones protocol + bootstrap CI) |
+| 87 | Notebooks | Mathematica, Jupyter | restricted in 0.4 (optional Jupyter kernel package built on `gencai repl`, outside stdlib core) |
+| 88 | Language server (editor support) | rust-analyzer, gleam | adopt in 0.4 (built-in `gencai lsp` via stdlib JSON-RPC + VS Code extension) |
+| 89 | Formatter | gofmt, rustfmt, black | adopt in 0.2 (`gencai fmt`, zero options, over 0.1 lossless token stream, D-024) |
+| 90 | Package manager + lockfile + registry | CPAN, npm, cargo, uv | restricted in 0.4 (`gencai.toml` + `gencai.lock.json` + git deps + PyPI wheels; own registry only if >200 packages, D-028) |
+| 91 | Built-in test runner, doctests, property tests | Rust, Python, QuickCheck (Haskell) | adopt in 0.2 (`gencai test`) / 0.4 (doctests + property tests) |
+| 92 | Benchmark harness | Go testing.B, criterion | adopt in 0.3 (`gencai bench` implementing Kalibera–Jones protocol + bootstrap CI) |
 | 93 | Debugger and time-travel debugging | gdb, rr, Elm time travel | adopt in 0.4 (source-mapped debugger) / later 1.x (time-travel replay over deterministic logs, #127) |
 | 94 | Online playground | Go, Rust, Gleam playgrounds | adopt in 0.2 (soft-preview Pyodide runner for H1 feedback) / 0.4 (public GitHub Pages 20-step money/CSV tour, D-027) |
-| 95 | Documentation generator | javadoc, rustdoc | adopt in 0.4 (`exc doc` + machine-readable `llms.txt` and per-error `.md` pages) |
-| 96 | Editions / compatibility promise + migration tool | Rust editions, Go 1 promise, `go fix` | adopt in 0.4 (`edition = "2027"` field) / 1.0 (Core compatibility promise + `exc fix --edition`, D-037) |
+| 95 | Documentation generator | javadoc, rustdoc | adopt in 0.4 (`gencai doc` + machine-readable `llms.txt` and per-error `.md` pages) |
+| 96 | Editions / compatibility promise + migration tool | Rust editions, Go 1 promise, `go fix` | adopt in 0.4 (`edition = "2027"` field) / 1.0 (Core compatibility promise + `gencai fix --edition`, D-037) |
 | 97 | Content-addressed code, no dependency hell | Unison | restricted in 0.3 (content-addressed per-function build cache; source files remain Git-friendly text) |
 | 98 | Reproducible builds | Nix, Bazel, Go | adopt in 0.3 (deterministic C output aim) / 0.7 (bit-identical verified builds in Track C) |
 
 ## 8. AI-native, safety-critical, human interface
 | # | feature | from | status |
 |---|---|---|---|
-| 99 | AI calls as a typed, logged, failure-aware effect | new (Excession) | adopt in 0.2 (`ask` with `AI` effect, `Result`, timeout, audit log, stdlib `urllib`, D-032) |
-| 100 | Docs and tools for AI agents (llms.txt, MCP server) | Go gopls MCP, 2025 practice | adopt in 0.4 (`exc mcp`, `llms.txt`, per-error `.md`, Apache-2.0 HumanEval corpus, D-031) |
+| 99 | AI calls as a typed, logged, failure-aware effect | new (gencai) | adopt in 0.2 (`ask` with `AI` effect, `Result`, timeout, audit log, stdlib `urllib`, D-032) |
+| 100 | Docs and tools for AI agents (llms.txt, MCP server) | Go gopls MCP, 2025 practice | adopt in 0.4 (`gencai mcp`, `llms.txt`, per-error `.md`, Apache-2.0 HumanEval corpus, D-031) |
 | 101 | Probabilistic values and testing | Church, Stan, quantum PLs | adopt in 0.2 (seeded `Random` effect) / 0.6 (`expect_distribution` chi-square/CI assertions) |
 | 102 | Safety-critical subset (no GC pauses, bounded memory) | Ada Ravenscar, MISRA C, SPARK | adopt in 0.7 (Track C `mode certified`: zero post-init heap, bounded loops/stack, D-021) |
 | 103 | Qualified / verified compiler path | CompCert, Ferrocene | restricted in 0.7 (MISRA-oriented C emission targeting CompCert + IEC 62304 qualification roadmap, D-021) |
 | 104 | Data-flow / privacy labels (data leaving a device) | Jif, information-flow types | adopt in 0.7 (Track C: `Neural`/`Personal` labels + `Egress` requiring `Consent` capability, D-021) |
-| 105 | Accessibility: voice-codable, screen-reader friendly | Talon practice, Quorum | adopt in 0.8 (Track H: spoken-name table, explicit-end skin, constrained `exc intent`, D-021) |
+| 105 | Accessibility: voice-codable, screen-reader friendly | Talon practice, Quorum | adopt in 0.8 (Track H: spoken-name table, explicit-end skin, constrained `gencai intent`, D-021) |
 | 106 | Evidence-based syntax design (user studies) | Quorum | adopt in 0.2 (H1 Round 1 starts before syntax freeze) / 0.4 (H2 telemetry) / 0.8 (H3 preregistered RCT with Randomo placebo, D-021) |
 
 ## 9. Quantum computing
@@ -155,7 +155,7 @@ Status column (filled by plan-1, 2026-12-02): `0.1` / `0.1.1` / `0.2` / `0.3` / 
 | 111 | Mid-circuit measurement and classical feedback (real-time control flow) | OpenQASM 3, QIR Adaptive profile | restricted in 0.6 (`if` branching on measurement results) / later 1.x (Adaptive dynamic loops) |
 | 112 | Automatic uncomputation of temporary qubits | Silq, Qrisp, Q# `within…apply` | restricted in 0.6 (Track Q: `with ancilla` auto-uncompute for `qfree` blocks only, D-020) |
 | 113 | Reversible functions; adjoint (inverse) and controlled versions generated automatically | Q# `Adj + Ctl`, Quipper, Silq | restricted in 0.6 (Track Q: auto-adjoint and auto-controlled for `qfree` kernels only) |
-| 114 | Compile-time resource estimation (qubits, gates, depth, T-count) | Azure resource estimator, Quipper | adopt in 0.6 (Track Q: `exc check` prints qubit/2Q-gate/depth/success estimate) |
+| 114 | Compile-time resource estimation (qubits, gates, depth, T-count) | Azure resource estimator, Quipper | adopt in 0.6 (Track Q: `gencai check` prints qubit/2Q-gate/depth/success estimate) |
 | 115 | Hardware capability profiles checked at compile time | QIR Base/Adaptive profiles | adopt in 0.6 (Track Q: compile-time target profile verification, D-020) |
 | 116 | Output standard formats: OpenQASM 3 and QIR | OpenQASM 3 (Cross et al. 2022), QIR Alliance | adopt in 0.6 (Track Q: OpenQASM 3 first, QIR Base next) / 1.x (QIR Adaptive) |
 | 117 | Simulators: CPU and GPU statevector, seeded and replayable for tests | Qiskit Aer, cuQuantum, Quantinuum Selene | adopt in 0.6 (Track Q: built-in Python ≤16q & C ≤26q seeded simulator; optional GPU via CUDA-Q/Aer) |

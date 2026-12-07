@@ -45,41 +45,41 @@ jobs:
         run: python -m pip install --upgrade pip pyinstaller
       - name: Build one-file standalone binary
         run: |
-          python -m PyInstaller --onefile --clean --paths . --name exc --collect-submodules excession excession/__main__.py
+          python -m PyInstaller --onefile --clean --paths . --name gencai --collect-submodules gencai gencai/__main__.py
       - name: Smoke-test standalone binary before upload (POSIX)
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          out="$(./dist/exc run examples/hello.exc)"
+          out="$(./dist/gencai run examples/hello.gai)"
           echo "$out"
-          test "$out" = "Hello from Excession 0.1!"
-          ./dist/exc run examples/trading_rule.exc
-          ./dist/exc explain E040 >/dev/null
-          if ./dist/exc check --format=json examples/money.exc > /tmp/check.json; then
-            echo "Expected money.exc check to fail with E040" >&2
+          test "$out" = "Hello from gencai 0.1!"
+          ./dist/gencai run examples/trading_rule.gai
+          ./dist/gencai explain E040 >/dev/null
+          if ./dist/gencai check --format=json examples/money.gai > /tmp/check.json; then
+            echo "Expected money.gai check to fail with E040" >&2
             exit 1
           fi
           python -c 'import json, sys; d = json.loads(open("/tmp/check.json", encoding="utf-8").readline()); assert d["code"] == "E040", d'
-          ./dist/exc hw --no-save --json | python -c 'import json, sys; d = json.load(sys.stdin); assert d["cpu"]["arch"] == "${{ matrix.expected_arch }}", d["cpu"]'
-          ./dist/exc hw --no-save
+          ./dist/gencai hw --no-save --json | python -c 'import json, sys; d = json.load(sys.stdin); assert d["cpu"]["arch"] == "${{ matrix.expected_arch }}", d["cpu"]'
+          ./dist/gencai hw --no-save
       - name: Smoke-test standalone binary before upload (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $out = (& .\dist\exc.exe run examples\hello.exc).Trim()
+          $out = (& .\dist\gencai.exe run examples\hello.gai).Trim()
           Write-Host $out
-          if ($out -ne "Hello from Excession 0.1!") { throw "Unexpected output: $out" }
-          .\dist\exc.exe run examples\trading_rule.exc
-          .\dist\exc.exe explain E040 | Out-Null
-          $checkOut = & .\dist\exc.exe check --format=json examples\money.exc
+          if ($out -ne "Hello from gencai 0.1!") { throw "Unexpected output: $out" }
+          .\dist\gencai.exe run examples\trading_rule.gai
+          .\dist\gencai.exe explain E040 | Out-Null
+          $checkOut = & .\dist\gencai.exe check --format=json examples\money.gai
           $checkCode = $LASTEXITCODE   # read before any pipeline: Select-Object -First stops the exe and loses its exit code
           $jsonLine = $checkOut | Select-Object -First 1
-          if ($checkCode -eq 0) { throw "Expected money.exc check to fail with E040" }
+          if ($checkCode -eq 0) { throw "Expected money.gai check to fail with E040" }
           $diag = $jsonLine | ConvertFrom-Json
           if ($diag.code -ne "E040") { throw "Expected E040, got $($diag.code)" }
-          $hw = (& .\dist\exc.exe hw --no-save --json) | ConvertFrom-Json
+          $hw = (& .\dist\gencai.exe hw --no-save --json) | ConvertFrom-Json
           if ($hw.cpu.arch -ne "${{ matrix.expected_arch }}") { throw "Expected arch ${{ matrix.expected_arch }}, got $($hw.cpu.arch)" }
-          .\dist\exc.exe hw --no-save
+          .\dist\gencai.exe hw --no-save
       - name: Package release archive (POSIX)
         if: runner.os != 'Windows'
         shell: bash
@@ -87,8 +87,8 @@ jobs:
           TAG="${GITHUB_REF_NAME:-dev}"
           PKG_DIR="exc-${TAG}-${{ matrix.target }}"
           mkdir -p "${PKG_DIR}" release-out
-          cp dist/exc "${PKG_DIR}/exc"
-          chmod 755 "${PKG_DIR}/exc"
+          cp dist/gencai "${PKG_DIR}/gencai"
+          chmod 755 "${PKG_DIR}/gencai"
           cp LICENSE NOTICE AUTHORS.md "${PKG_DIR}/"
           cp -R examples "${PKG_DIR}/examples"
           tar -czf "release-out/${PKG_DIR}.tar.gz" "${PKG_DIR}"
@@ -100,15 +100,15 @@ jobs:
             linux-x86_64) DEB_ARCH=amd64 ;;
             linux-arm64) DEB_ARCH=arm64 ;;
           esac
-          python -m excession.packaging build-deb release-out --package excession --architecture "$DEB_ARCH" --binary dist/exc
-          DEB="$(find release-out -name "excession_*_${DEB_ARCH}.deb" -print -quit)"
-          python -m excession.packaging inspect-deb "$DEB" >/dev/null
+          python -m gencai.packaging build-deb release-out --package gencai --architecture "$DEB_ARCH" --binary dist/gencai
+          DEB="$(find release-out -name "gencai_*_${DEB_ARCH}.deb" -print -quit)"
+          python -m gencai.packaging inspect-deb "$DEB" >/dev/null
       - name: Build unsigned macOS .pkg (signing hook stays off without identity)
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          sh packaging/macos/build-pkg.sh dist/exc "release-out/excession-${GITHUB_REF_NAME:-dev}-macos-${{ matrix.expected_arch }}.pkg"
-          pkgutil --expand-full "release-out/excession-${GITHUB_REF_NAME:-dev}-macos-${{ matrix.expected_arch }}.pkg" /tmp/exc-pkg-expanded >/dev/null
+          sh packaging/macos/build-pkg.sh dist/gencai "release-out/gencai-${GITHUB_REF_NAME:-dev}-macos-${{ matrix.expected_arch }}.pkg"
+          pkgutil --expand-full "release-out/gencai-${GITHUB_REF_NAME:-dev}-macos-${{ matrix.expected_arch }}.pkg" /tmp/exc-pkg-expanded >/dev/null
       - name: Package release archive (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -116,7 +116,7 @@ jobs:
           $tag = if ($env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME } else { "dev" }
           $pkgDir = "exc-$tag-${{ matrix.target }}"
           New-Item -ItemType Directory -Force -Path $pkgDir, release-out | Out-Null
-          Copy-Item dist\exc.exe "$pkgDir\exc.exe"
+          Copy-Item dist\gencai.exe "$pkgDir\gencai.exe"
           Copy-Item LICENSE, NOTICE, AUTHORS.md "$pkgDir\"
           Copy-Item -Recurse examples "$pkgDir\examples"
           Compress-Archive -Path $pkgDir -DestinationPath "release-out\$pkgDir.zip"
@@ -141,30 +141,30 @@ jobs:
         run: python -m pip install --upgrade pip pyinstaller
       - name: Build one-file standalone binary
         run: |
-          python -m PyInstaller --onefile --clean --paths . --name exc --collect-submodules excession excession/__main__.py
+          python -m PyInstaller --onefile --clean --paths . --name gencai --collect-submodules gencai gencai/__main__.py
       - name: Smoke-test standalone binary before upload (Windows ARM64)
         shell: pwsh
         run: |
-          $out = (& .\dist\exc.exe run examples\hello.exc).Trim()
-          if ($out -ne "Hello from Excession 0.1!") { throw "Unexpected output: $out" }
-          .\dist\exc.exe run examples\trading_rule.exc
-          .\dist\exc.exe explain E040 | Out-Null
-          $checkOut = & .\dist\exc.exe check --format=json examples\money.exc
+          $out = (& .\dist\gencai.exe run examples\hello.gai).Trim()
+          if ($out -ne "Hello from gencai 0.1!") { throw "Unexpected output: $out" }
+          .\dist\gencai.exe run examples\trading_rule.gai
+          .\dist\gencai.exe explain E040 | Out-Null
+          $checkOut = & .\dist\gencai.exe check --format=json examples\money.gai
           $checkCode = $LASTEXITCODE   # read before any pipeline: Select-Object -First stops the exe and loses its exit code
           $jsonLine = $checkOut | Select-Object -First 1
-          if ($checkCode -eq 0) { throw "Expected money.exc check to fail with E040" }
+          if ($checkCode -eq 0) { throw "Expected money.gai check to fail with E040" }
           $diag = $jsonLine | ConvertFrom-Json
           if ($diag.code -ne "E040") { throw "Expected E040, got $($diag.code)" }
-          $hw = (& .\dist\exc.exe hw --no-save --json) | ConvertFrom-Json
+          $hw = (& .\dist\gencai.exe hw --no-save --json) | ConvertFrom-Json
           if ($hw.cpu.arch -ne "arm64") { throw "Expected arch arm64, got $($hw.cpu.arch)" }
-          .\dist\exc.exe hw --no-save
+          .\dist\gencai.exe hw --no-save
       - name: Package release archive (Windows ARM64)
         shell: pwsh
         run: |
           $tag = if ($env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME } else { "dev" }
           $pkgDir = "exc-$tag-windows-arm64"
           New-Item -ItemType Directory -Force -Path $pkgDir, release-out | Out-Null
-          Copy-Item dist\exc.exe "$pkgDir\exc.exe"
+          Copy-Item dist\gencai.exe "$pkgDir\gencai.exe"
           Copy-Item LICENSE, NOTICE, AUTHORS.md "$pkgDir\"
           Copy-Item -Recurse examples "$pkgDir\examples"
           Compress-Archive -Path $pkgDir -DestinationPath "release-out\$pkgDir.zip"
@@ -185,29 +185,29 @@ jobs:
         run: |
           python -m pip install --upgrade pip build
           python -m build
-          ls dist/excession-*-py3-none-any.whl
-          ls dist/excession-*.tar.gz
+          ls dist/gencai-*-py3-none-any.whl
+          ls dist/gencai-*.tar.gz
       - name: Smoke-test wheel in clean venv
         run: |
           python -m venv /tmp/exc-release-venv
-          /tmp/exc-release-venv/bin/pip install dist/excession-*-py3-none-any.whl
-          /tmp/exc-release-venv/bin/exc run examples/hello.exc
-          /tmp/exc-release-venv/bin/exc explain E040 >/dev/null
-          if /tmp/exc-release-venv/bin/exc check --format=json examples/money.exc > /tmp/wheel-check.json; then
-            echo "Expected money.exc check to fail with E040" >&2
+          /tmp/exc-release-venv/bin/pip install dist/gencai-*-py3-none-any.whl
+          /tmp/exc-release-venv/bin/gencai run examples/hello.gai
+          /tmp/exc-release-venv/bin/gencai explain E040 >/dev/null
+          if /tmp/exc-release-venv/bin/gencai check --format=json examples/money.gai > /tmp/wheel-check.json; then
+            echo "Expected money.gai check to fail with E040" >&2
             exit 1
           fi
           python -c 'import json; d = json.loads(open("/tmp/wheel-check.json", encoding="utf-8").readline()); assert d["code"] == "E040", d'
-          /tmp/exc-release-venv/bin/exc hw --no-save
+          /tmp/exc-release-venv/bin/gencai hw --no-save
       - name: "Build, inspect, extract and smoke-test the Architecture: all Debian package"
         run: |
-          python -m excession.packaging build-deb dist --package python3-excession --architecture all
-          DEB="$(ls dist/python3-excession_*_all.deb)"
-          python -m excession.packaging inspect-deb "$DEB" >/dev/null
+          python -m gencai.packaging build-deb dist --package python3-gencai --architecture all
+          DEB="$(ls dist/python3-gencai_*_all.deb)"
+          python -m gencai.packaging inspect-deb "$DEB" >/dev/null
           rm -rf /tmp/exc-deb-root
           dpkg-deb -x "$DEB" /tmp/exc-deb-root
-          /tmp/exc-deb-root/usr/bin/exc --version
-          /tmp/exc-deb-root/usr/bin/exc hw --no-save
+          /tmp/exc-deb-root/usr/bin/gencai --version
+          /tmp/exc-deb-root/usr/bin/gencai hw --no-save
       - uses: actions/upload-artifact@v4
         with:
           name: python-dist
@@ -243,8 +243,8 @@ jobs:
               exit 1
             fi
           done
-          compgen -G "release-assets/excession-*-py3-none-any.whl" >/dev/null || { echo "Missing wheel" >&2; exit 1; }
-          compgen -G "release-assets/excession-*.tar.gz" >/dev/null || { echo "Missing sdist" >&2; exit 1; }
+          compgen -G "release-assets/gencai-*-py3-none-any.whl" >/dev/null || { echo "Missing wheel" >&2; exit 1; }
+          compgen -G "release-assets/gencai-*.tar.gz" >/dev/null || { echo "Missing sdist" >&2; exit 1; }
           if [ ! -f "release-assets/exc-${TAG}-windows-arm64.zip" ]; then
             echo "Note: optional windows-arm64 binary absent; users on Windows ARM64 can install the py3-none-any wheel or install.ps1."
           fi

@@ -15,7 +15,7 @@ These are given to every member on every turn (the working copy is `.debating.md
    recorded in one line and does not block.
 
 ## Honesty
-4. **Numbers, not adjectives.** Claims that Excession is fast or friendly may only quote a measured row of
+4. **Numbers, not adjectives.** Claims that gencai is fast or friendly may only quote a measured row of
    [SCORECARD.md](SCORECARD.md), with date, machine and versions. Until then: no speed claims.
 5. **Every decision is written down** in [decisions.md](decisions.md): what, why, who disagreed.
 6. **Nobody grades their own work.** The leader builds; another member verifies; Claude Code reviews for Murat.
@@ -25,9 +25,9 @@ These are given to every member on every turn (the working copy is `.debating.md
 8. **Tests or it isn't done.** Every feature comes with tests; every example in the spec is a test.
 9. **Small, finishable steps.** Each step is scoped so it can be built, tested and measured in one session.
 10. **Reuse.** For every algorithm we design we ask: "should this be in our shared library?" Generic pieces are
-    copied into it for Murat's other projects; Excession itself never depends on anything outside this repo.
+    copied into it for Murat's other projects; gencai itself never depends on anything outside this repo.
 11. **Feature-admission gate (D-035, Hoare rule).** No language feature enters [SPEC.md](SPEC.md) without:
-    (1) a [VISION.md](VISION.md) item it serves, (2) cited evidence or measured need, (3) `excession`/`expect`
+    (1) a [VISION.md](VISION.md) item it serves, (2) cited evidence or measured need, (3) `gencai`/`expect`
     golden tests, (4) misuse error code(s) with fixes, (5) a Cognitive Dimensions note, and (6) an update to the
     "not in this release" list. Use [debates/brief-template.md](debates/brief-template.md) and
     [eep/0000-template.md](eep/0000-template.md).

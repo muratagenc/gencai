@@ -1,5 +1,0 @@
-#!/bin/sh
-# Copyright 2026 Murat A. Genc. Apache-2.0.
-PYTHONPATH="/usr/share/excession${PYTHONPATH:+:$PYTHONPATH}"
-export PYTHONPATH
-exec /usr/bin/python3 -m excession "$@"

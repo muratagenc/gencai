@@ -1,0 +1,29 @@
+{
+  "app-id": "io.github.muratagenc.gencai",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "24.08",
+  "sdk": "org.freedesktop.Sdk",
+  "command": "gencai",
+  "finish-args": [],
+  "modules": [
+    {
+      "name": "gencai",
+      "buildsystem": "simple",
+      "build-commands": [
+        "mkdir -p /app/lib/gencai /app/bin",
+        "cp -a gencai examples /app/lib/gencai/",
+        "printf '%s\\n' '#!/bin/sh' 'PYTHONPATH=/app/lib/gencai exec /usr/bin/python3 -m gencai \"$@\"' > /app/bin/gencai",
+        "chmod 755 /app/bin/gencai",
+        "install -Dm644 LICENSE /app/share/doc/gencai/LICENSE",
+        "install -Dm644 NOTICE /app/share/doc/gencai/NOTICE"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/muratagenc/gencai.git",
+          "tag": "@TAG@"
+        }
+      ]
+    }
+  ]
+}

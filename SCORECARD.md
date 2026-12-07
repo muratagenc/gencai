@@ -1,4 +1,4 @@
-# Excession scorecard (Step 0, 2026-12-02)
+# gencai scorecard (Step 0, 2026-12-02)
 
 **No measurements exist yet.** Every number below is a *target*, not a result. A claim about speed or
 friendliness may only quote a row of the results table (§6) together with its date, machine and versions (D-014).
@@ -11,14 +11,14 @@ friendliness may only quote a row of the results table (§6) together with its d
 | B2 | spectral-norm | CLBG | numeric kernels |
 | B3 | binary-trees | CLBG | allocation, memory model |
 | B4 | fannkuch-redux | CLBG | integer and array work |
-| L1 | money ledger: parse 10⁶ transactions, sum, split | ours | Excession's money claim (0.2+) |
+| L1 | money ledger: parse 10⁶ transactions, sum, split | ours | gencai's money claim (0.2+) |
 | L2 | interop boundary: 10⁶ calls to Python `math.sqrt` with `Any` checks | ours | cost of the dial and interop |
 | L3 | compile latency: cold, and after a 1-line edit in a 5 000-line program | ours | build speed (VISION 7) |
 | L4 | deep drop: free a 10⁷-node list; report p99.9 pause | ours | "no GC pauses" (0.3+, decides D-010) |
 
-Languages: Excession, Python (CPython 3.12), C (gcc -O2), Rust (release), Go, Julia. **Two baselines for each language
+Languages: gencai, Python (CPython 3.12), C (gcc -O2), Rust (release), Go, Julia. **Two baselines for each language
 in CLBG tasks:** the fastest CLBG entry, and an *idiomatic* entry (no SIMD intrinsics, no unsafe, ≤ 1.5× the
-Python LOC). Excession is compared mainly against the idiomatic entry. Idiomatic entries are written by us and
+Python LOC). gencai is compared mainly against the idiomatic entry. Idiomatic entries are written by us and
 reviewed by a member who did not write them.
 
 **Protocol** (Kalibera & Jones, ISMM 2013, doi:10.1145/2464157.2464160): pin the versions and inputs, record the
@@ -93,12 +93,12 @@ Every extended row has a protocol, target, and switch rule before any public cla
 | Q1 | Track Q (0.6) | Statevector simulator on Bell, GHZ, Grover, QFT vs exact amplitudes + external OpenQASM 3 parser | Amplitude error ≤ 1e-12; 100% external QASM3 parse pass | Provider rejects valid QASM3 → emit provider profile subset (D-020) |
 | Q2 | Track Q (0.6) | Seeded replay + statistical `expect_distribution` (10 000 shots) | Bell pair \|P(00) − 0.5\| < 0.02 at fixed seed; replay bit-identical | Any non-deterministic replay blocks release |
 | Q3 | Track Q (0.6) | Real-QPU submission via opt-in cloud provider (recorded date, vendor, reported fidelity) | ≥ 1 dated real-QPU run per supported provider before "runs on QPU" claim | Unconfirmed billable target not rejected at compile time → release blocker |
-| A1 | AI / DX (0.2) | Fixed local LLM via stdlib `urllib` repairs S-01..S-16 from diagnostic alone (Excession vs Python/Rust/Elm) | Labelled "LLM proxy, not human data"; ≥ Python fix rate | Error code > 2% freq with lagging A1 rate rewritten first (D-025) |
-| A2 | AI / DX (0.4) | MultiPL-E port of HumanEval-164 across ≥ 3 models (pass@1, Excession vs Python, with/without `exc fix`) | Published per model and date; corpus Apache-2.0 | > 25% LLM failures are Python-habit syntax after fixes → promote to fix-and-warn (D-031) |
-| A3 | AI / DX (0.4) | Scripted agent repairs S-01..S-16 using only `exc mcp` tools | 16/16 repaired without direct file hacks | Failing MCP tool blocks 0.4 launch |
+| A1 | AI / DX (0.2) | Fixed local LLM via stdlib `urllib` repairs S-01..S-16 from diagnostic alone (gencai vs Python/Rust/Elm) | Labelled "LLM proxy, not human data"; ≥ Python fix rate | Error code > 2% freq with lagging A1 rate rewritten first (D-025) |
+| A2 | AI / DX (0.4) | MultiPL-E port of HumanEval-164 across ≥ 3 models (pass@1, gencai vs Python, with/without `gencai fix`) | Published per model and date; corpus Apache-2.0 | > 25% LLM failures are Python-habit syntax after fixes → promote to fix-and-warn (D-031) |
+| A3 | AI / DX (0.4) | Scripted agent repairs S-01..S-16 using only `gencai mcp` tools | 16/16 repaired without direct file hacks | Failing MCP tool blocks 0.4 launch |
 | H1 | Track H (0.2→0.8) | PLIERS think-aloud rounds (3 rounds × 5–15 participants; Round 1 in 0.2 soft-preview playground) | Written report + board stories per round | Recurring confusion pattern > 30% participants → syntax/error revision |
 | H2 | Track H (0.4→0.8) | Opt-in playground telemetry + A/B diagnostic tests (preregistered metric, consent screen) | Time-to-fix and repeated-error deltas with 95% CI | Losing message variant reverted |
-| H3 | Track H (0.8) | Preregistered RCT: Excession vs Python vs Randomo placebo; Token Accuracy Maps; n ≈ 63(1−ρ) | Required before any "friendlier than Python" public claim | Unassisted, AI-assisted, and retention reported separately (D-021) |
+| H3 | Track H (0.8) | Preregistered RCT: gencai vs Python vs Randomo placebo; Token Accuracy Maps; n ≈ 63(1−ρ) | Required before any "friendlier than Python" public claim | Unassisted, AI-assisted, and retention reported separately (D-021) |
 
 ## 5. What we cannot measure yet
 

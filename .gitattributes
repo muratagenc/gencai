@@ -2,6 +2,7 @@
 * text=auto eol=lf
 
 *.py text eol=lf
+*.gai text eol=lf
 *.exc text eol=lf
 *.expected.txt text eol=lf
 *.md text eol=lf
@@ -13,8 +14,9 @@
 PKGBUILD text eol=lf
 APKBUILD text eol=lf
 rules text eol=lf
+gencai text eol=lf
 exc text eol=lf
-exc-rpm text eol=lf
+gencai-rpm text eol=lf
 
 *.ps1 text eol=crlf
 *.cmd text eol=crlf

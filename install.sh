@@ -1,25 +1,26 @@
 #!/bin/sh
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-# Excession 0.1 installer for Linux and macOS (any CPU, Python 3.10+ stdlib only).
+# gencai 0.1 installer for Linux and macOS (any CPU, Python 3.10+ stdlib only).
 #
 # Run from a clone:
 #   ./install.sh
 # Or directly over HTTPS:
-#   curl -fsSL https://raw.githubusercontent.com/muratagenc/excession/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/muratagenc/gencai/main/install.sh | sh
 set -eu
+# rename-compat (D-047): every GENCAI_* setting falls back to the pre-rename EXCESSION_* name.
 
-REPO="${EXCESSION_REPO:-muratagenc/excession}"
-REF="${EXCESSION_REF:-main}"
-DATA_DIR="${EXCESSION_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/excession}"
-BIN_DIR="${EXCESSION_BIN_DIR:-$HOME/.local/bin}"
-FORCE="${EXCESSION_FORCE:-0}"
+REPO="${GENCAI_REPO:-muratagenc/gencai}"
+REF="${GENCAI_REF:-main}"
+DATA_DIR="${GENCAI_DATA_DIR:-${EXCESSION_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/gencai}}"  # rename-compat
+BIN_DIR="${GENCAI_BIN_DIR:-${EXCESSION_BIN_DIR:-$HOME/.local/bin}}"  # rename-compat
+FORCE="${GENCAI_FORCE:-${EXCESSION_FORCE:-0}}"  # rename-compat
 
 for arg in "$@"; do
     case "$arg" in
         --force|-f) FORCE=1 ;;
         -h|--help)
             printf 'Usage: %s [--force]\n' "$0"
-            printf '  --force  Overwrite an existing %s/exc not managed by install.sh\n' "$BIN_DIR"
+            printf '  --force  Overwrite an existing %s/gencai not managed by install.sh\n' "$BIN_DIR"
             exit 0
             ;;
         *)
@@ -31,7 +32,7 @@ done
 
 is_managed_launcher() {
     [ -f "$1" ] && [ ! -L "$1" ] && (
-        grep -qF '# Managed by Excession install.sh' "$1" 2>/dev/null ||
+        grep -qF '# Managed by gencai install.sh' "$1" 2>/dev/null ||
         grep -qF 'EXC_DATA_DIR=' "$1" 2>/dev/null
     )
 }
@@ -46,7 +47,7 @@ die() {
 }
 
 find_python() {
-    for cand in "${EXCESSION_PYTHON:-}" python3 python; do
+    for cand in "${GENCAI_PYTHON:-${EXCESSION_PYTHON:-}}" python3 python; do  # rename-compat
         [ -n "$cand" ] || continue
         if command -v "$cand" >/dev/null 2>&1; then
             py_path="$(command -v "$cand")"
@@ -65,7 +66,7 @@ if [ -z "$PY" ]; then
 fi
 
 PY_VER="$("$PY" -c 'import platform; print(platform.python_version())')"
-say "Excession installer — using Python ${PY_VER} (${PY})"
+say "gencai installer — using Python ${PY_VER} (${PY})"
 
 TMP_DIR=""
 cleanup() {
@@ -76,13 +77,13 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 resolve_source_dir() {
-    if [ -n "${EXCESSION_SOURCE_DIR:-}" ] && [ -f "${EXCESSION_SOURCE_DIR}/excession/__main__.py" ]; then
-        printf '%s' "$EXCESSION_SOURCE_DIR"
+    if [ -n "${GENCAI_SOURCE_DIR:-}" ] && [ -f "${GENCAI_SOURCE_DIR}/gencai/__main__.py" ]; then
+        printf '%s' "$GENCAI_SOURCE_DIR"
         return 0
     fi
     if [ -f "$0" ]; then
         script_dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-        if [ -f "${script_dir}/excession/__main__.py" ]; then
+        if [ -f "${script_dir}/gencai/__main__.py" ]; then
             printf '%s' "$script_dir"
             return 0
         fi
@@ -92,40 +93,40 @@ resolve_source_dir() {
 
 SRC_DIR="$(resolve_source_dir || true)"
 if [ -z "$SRC_DIR" ]; then
-    TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/excession-install.XXXXXX")"
+    TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/gencai-install.XXXXXX")"
     case "$REF" in
         v*) ARCHIVE_URL="https://github.com/${REPO}/archive/refs/tags/${REF}.tar.gz" ;;
         *)  ARCHIVE_URL="https://github.com/${REPO}/archive/refs/heads/${REF}.tar.gz" ;;
     esac
-    ARCHIVE_FILE="${TMP_DIR}/excession.tar.gz"
-    say "Downloading Excession (${REF}) from ${ARCHIVE_URL} ..."
+    ARCHIVE_FILE="${TMP_DIR}/gencai.tar.gz"
+    say "Downloading gencai (${REF}) from ${ARCHIVE_URL} ..."
     if command -v curl >/dev/null 2>&1; then
         curl -fsSL "$ARCHIVE_URL" -o "$ARCHIVE_FILE"
     elif command -v wget >/dev/null 2>&1; then
         wget -qO "$ARCHIVE_FILE" "$ARCHIVE_URL"
     else
-        die "curl or wget is required to download Excession (or clone the repo and run ./install.sh)"
+        die "curl or wget is required to download gencai (or clone the repo and run ./install.sh)"
     fi
     tar -xzf "$ARCHIVE_FILE" -C "$TMP_DIR"
     for cand in "${TMP_DIR}"/*; do
-        if [ -f "${cand}/excession/__main__.py" ]; then
+        if [ -f "${cand}/gencai/__main__.py" ]; then
             SRC_DIR="$cand"
             break
         fi
     done
-    [ -n "$SRC_DIR" ] || die "Downloaded archive did not contain excession/__main__.py"
+    [ -n "$SRC_DIR" ] || die "Downloaded archive did not contain gencai/__main__.py"
 fi
 
-if [ -e "${BIN_DIR}/exc" ] || [ -L "${BIN_DIR}/exc" ]; then
-    if ! is_managed_launcher "${BIN_DIR}/exc" && [ "$FORCE" != "1" ]; then
-        die "Refusing to overwrite existing ${BIN_DIR}/exc (not managed by Excession install.sh; e.g. pipx or standalone binary). Remove it or re-run with --force."
+if [ -e "${BIN_DIR}/gencai" ] || [ -L "${BIN_DIR}/gencai" ]; then
+    if ! is_managed_launcher "${BIN_DIR}/gencai" && [ "$FORCE" != "1" ]; then
+        die "Refusing to overwrite existing ${BIN_DIR}/gencai (not managed by gencai install.sh; e.g. pipx or standalone binary). Remove it or re-run with --force."
     fi
 fi
 
 mkdir -p "$DATA_DIR" "$BIN_DIR"
-rm -rf "${DATA_DIR}/excession" "${DATA_DIR}/examples"
-cp -R "${SRC_DIR}/excession" "${DATA_DIR}/excession"
-find "${DATA_DIR}/excession" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
+rm -rf "${DATA_DIR}/gencai" "${DATA_DIR}/examples"
+cp -R "${SRC_DIR}/gencai" "${DATA_DIR}/gencai"
+find "${DATA_DIR}/gencai" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
 if [ -d "${SRC_DIR}/examples" ]; then
     cp -R "${SRC_DIR}/examples" "${DATA_DIR}/examples"
 fi
@@ -146,11 +147,11 @@ sh_quote() {
 Q_DATA_DIR="$(sh_quote "$DATA_DIR")"
 Q_PY="$(sh_quote "$PY")"
 
-rm -f "${BIN_DIR}/exc"
-cat > "${BIN_DIR}/exc" <<EOF
+rm -f "${BIN_DIR}/gencai"
+cat > "${BIN_DIR}/gencai" <<EOF
 #!/bin/sh
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-# Managed by Excession install.sh
+# Managed by gencai install.sh
 set -eu
 EXC_DATA_DIR=${Q_DATA_DIR}
 EXC_PY=${Q_PY}
@@ -159,30 +160,52 @@ if [ ! -x "\$EXC_PY" ]; then
     exit 1
 fi
 export PYTHONPATH="\${EXC_DATA_DIR}\${PYTHONPATH:+:\$PYTHONPATH}"
-exec "\$EXC_PY" -m excession "\$@"
+exec "\$EXC_PY" -m gencai "\$@"
 EOF
-chmod 755 "${BIN_DIR}/exc"
+chmod 755 "${BIN_DIR}/gencai"
 
-say "Installed Excession to ${DATA_DIR}"
-say "Launcher created at ${BIN_DIR}/exc"
+# Deprecated `exc` alias (D-047): replace an older managed launcher, never a foreign `exc`.
+if { [ ! -e "${BIN_DIR}/exc" ] && [ ! -L "${BIN_DIR}/exc" ]; } || is_managed_launcher "${BIN_DIR}/exc"; then
+    rm -f "${BIN_DIR:?}/exc"
+    cat > "${BIN_DIR}/exc" <<EOF
+#!/bin/sh
+# Copyright 2026 Murat A. Genc. Apache-2.0.
+# Managed by gencai install.sh (deprecated exc alias)
+set -eu
+EXC_DATA_DIR=${Q_DATA_DIR}
+export PYTHONPATH="\${EXC_DATA_DIR}\${PYTHONPATH:+:\$PYTHONPATH}"
+exec ${Q_PY} -c 'import sys; from gencai.__main__ import main_exc; sys.exit(main_exc())' "\$@"
+EOF
+    chmod 755 "${BIN_DIR}/exc"
+fi
+
+# Upgrade from the pre-rename install: its data folder is no longer used.
+LEGACY_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/excession"  # rename-compat
+if [ "$LEGACY_DATA_DIR" != "$DATA_DIR" ] && [ -f "${LEGACY_DATA_DIR}/excession/__main__.py" ]; then  # rename-compat
+    rm -rf "${LEGACY_DATA_DIR:?}"
+    say "Removed the old pre-rename install in ${LEGACY_DATA_DIR}"
+fi
+
+say "Installed gencai to ${DATA_DIR}"
+say "Launcher created at ${BIN_DIR}/gencai"
 say ""
 
-"${BIN_DIR}/exc" hw || true
+"${BIN_DIR}/gencai" hw || true
 
 case ":${PATH:-}:" in
     *":${BIN_DIR}:"*)
         say ""
         say "Ready! Try:"
-        say "  exc run ${DATA_DIR}/examples/hello.exc"
+        say "  gencai run ${DATA_DIR}/examples/hello.gai"
         ;;
     *)
         say ""
-        say "Add ${BIN_DIR} to your PATH to run 'exc' from anywhere:"
+        say "Add ${BIN_DIR} to your PATH to run 'gencai' from anywhere:"
         say "  bash/zsh: echo 'export PATH=\"${BIN_DIR}:\$PATH\"' >> ~/.profile"
         say "  zsh:      echo 'export PATH=\"${BIN_DIR}:\$PATH\"' >> ~/.zshrc"
         say "  fish:     fish_add_path ${BIN_DIR}"
         say ""
         say "Or run right now:"
-        say "  ${BIN_DIR}/exc run ${DATA_DIR}/examples/hello.exc"
+        say "  ${BIN_DIR}/gencai run ${DATA_DIR}/examples/hello.gai"
         ;;
 esac

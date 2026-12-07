@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Murat A. Genc. Apache-2.0. Build separately with -arch x64 and -arch arm64. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="gencai" Manufacturer="Murat A. Genc" Version="@VERSION@"
+           UpgradeCode="1d9e9d1f-6db6-4a6d-9324-dabca387ed87" Compressed="yes" Scope="perMachine">
+    <SummaryInformation Description="gencai programming language toolchain" />
+    <MajorUpgrade DowngradeErrorMessage="A newer gencai version is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="gencai" />
+    </StandardDirectory>
+    <Feature Id="Main" Title="gencai" Level="1">
+      <ComponentGroupRef Id="gencaiFiles" />
+      <ComponentRef Id="PathEntry" />
+    </Feature>
+    <ComponentGroup Id="gencaiFiles" Directory="INSTALLFOLDER">
+      <Component Id="ExcBinary" Guid="2cb2c4ea-e834-4a5e-a7fb-8e9f9bbaf640">
+        <File Id="ExcExecutable" Source="gencai.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="LicenseFile" Guid="9f52d405-90a7-4389-90d3-402856b0cfaf">
+        <File Id="License" Source="LICENSE" KeyPath="yes" />
+        <File Id="Notice" Source="NOTICE" />
+      </Component>
+    </ComponentGroup>
+    <Component Id="PathEntry" Directory="INSTALLFOLDER" Guid="0b74c620-e99b-466f-bec5-0e614e719d28">
+      <Environment Id="gencaiPath" Name="PATH" Action="set" Part="append" Value="[INSTALLFOLDER]" System="yes" />
+    </Component>
+  </Package>
+</Wix>

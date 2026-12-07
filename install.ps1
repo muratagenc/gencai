@@ -1,13 +1,13 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-# Excession 0.1 installer for Windows 10/11 (x64 and ARM64, no admin rights needed).
+# gencai 0.1 installer for Windows 10/11 (x64 and ARM64, no admin rights needed).
 #
 # Run from a clone:
 #   powershell -ExecutionPolicy Bypass -File .\install.ps1
 # Or directly over HTTPS:
-#   irm https://raw.githubusercontent.com/muratagenc/excession/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/muratagenc/gencai/main/install.ps1 | iex
 
 param(
-    [string]$Repo = "muratagenc/excession",
+    [string]$Repo = "muratagenc/gencai",
     [string]$Ref = "main",
     [string]$SourceDir = "",
     [switch]$NoPath,
@@ -18,9 +18,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$InstallRoot = if ($env:EXCESSION_DATA_DIR) { $env:EXCESSION_DATA_DIR } else { Join-Path $env:LOCALAPPDATA "excession" }
-$BinDir = if ($env:EXCESSION_BIN_DIR) { $env:EXCESSION_BIN_DIR } else { Join-Path $InstallRoot "bin" }
-$ConfigDir = if ($env:EXCESSION_CONFIG_DIR) { $env:EXCESSION_CONFIG_DIR } else { Join-Path $env:APPDATA "excession" }
+$InstallRoot = if ($env:GENCAI_DATA_DIR) { $env:GENCAI_DATA_DIR } elseif ($env:EXCESSION_DATA_DIR) { $env:EXCESSION_DATA_DIR } else { Join-Path $env:LOCALAPPDATA "gencai" }  # rename-compat (D-047)
+$BinDir = if ($env:GENCAI_BIN_DIR) { $env:GENCAI_BIN_DIR } elseif ($env:EXCESSION_BIN_DIR) { $env:EXCESSION_BIN_DIR } else { Join-Path $InstallRoot "bin" }  # rename-compat (D-047)
+$ConfigDir = if ($env:GENCAI_CONFIG_DIR) { $env:GENCAI_CONFIG_DIR } elseif ($env:EXCESSION_CONFIG_DIR) { $env:EXCESSION_CONFIG_DIR } else { Join-Path $env:APPDATA "gencai" }  # rename-compat (D-047)
 
 function Test-ManagedLauncher {
     param([string]$Path)
@@ -28,18 +28,18 @@ function Test-ManagedLauncher {
     $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
     if ($item -and ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) { return $false }
     $text = Get-Content -LiteralPath $Path -Raw -ErrorAction SilentlyContinue
-    return [bool]($text -and ($text -match "Managed by Excession install\.ps1"))
+    return [bool]($text -and ($text -match "Managed by (gencai|Excession) install\.ps1"))  # rename-compat (D-047)
 }
 
 if ($Uninstall) {
-    foreach ($launcher in @("exc.cmd", "exc.ps1")) {
+    foreach ($launcher in @("gencai.cmd", "gencai.ps1")) {
         $lPath = Join-Path $BinDir $launcher
         if (Test-Path -LiteralPath $lPath) {
             if (Test-ManagedLauncher -Path $lPath) {
                 Remove-Item -LiteralPath $lPath -Force
                 Write-Host "Removed $lPath"
             } else {
-                Write-Host "Kept $lPath (not managed by Excession install.ps1)."
+                Write-Host "Kept $lPath (not managed by gencai install.ps1)."
             }
         }
     }
@@ -58,7 +58,7 @@ if ($Uninstall) {
         $parts = $userPath -split ";" | Where-Object { $_ -and ($_ -ne $BinDir) }
         [Environment]::SetEnvironmentVariable("Path", ($parts -join ";"), "User")
     }
-    Write-Host "Excession uninstalled."
+    Write-Host "gencai uninstalled."
     exit 0
 }
 
@@ -94,48 +94,48 @@ if (-not $py) {
     exit 1
 }
 
-Write-Host "Excession installer - using Python $($py.Version) ($($py.Exe))"
+Write-Host "gencai installer - using Python $($py.Version) ($($py.Exe))"
 
-$excCmdPath = Join-Path $BinDir "exc.cmd"
-$excPs1Path = Join-Path $BinDir "exc.ps1"
+$excCmdPath = Join-Path $BinDir "gencai.cmd"
+$excPs1Path = Join-Path $BinDir "gencai.ps1"
 if ((Test-Path -LiteralPath $excCmdPath) -and (-not (Test-ManagedLauncher -Path $excCmdPath)) -and (-not $Force)) {
-    Write-Error "Refusing to overwrite existing $excCmdPath (not managed by Excession install.ps1; e.g. pipx or standalone binary). Remove it or re-run with -Force."
+    Write-Error "Refusing to overwrite existing $excCmdPath (not managed by gencai install.ps1; e.g. pipx or standalone binary). Remove it or re-run with -Force."
     exit 1
 }
 if ((Test-Path -LiteralPath $excPs1Path) -and (-not (Test-ManagedLauncher -Path $excPs1Path))) {
-    Write-Warning "Found existing $excPs1Path (not managed by Excession install.ps1); PowerShell prefers .ps1 over .cmd on PATH."
+    Write-Warning "Found existing $excPs1Path (not managed by gencai install.ps1); PowerShell prefers .ps1 over .cmd on PATH."
 }
 
 $tmpDir = $null
 try {
     $resolvedSrc = $null
-    if ($SourceDir -and (Test-Path -LiteralPath (Join-Path $SourceDir "excession\__main__.py"))) {
+    if ($SourceDir -and (Test-Path -LiteralPath (Join-Path $SourceDir "gencai\__main__.py"))) {
         $resolvedSrc = $SourceDir
-    } elseif ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "excession\__main__.py"))) {
+    } elseif ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "gencai\__main__.py"))) {
         $resolvedSrc = $PSScriptRoot
     }
 
     if (-not $resolvedSrc) {
-        $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("excession-install-" + [System.Guid]::NewGuid().ToString("N"))
+        $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("gencai-install-" + [System.Guid]::NewGuid().ToString("N"))
         New-Item -ItemType Directory -Force -Path $tmpDir | Out-Null
         $zipUrl = if ($Ref.StartsWith("v")) {
             "https://github.com/$Repo/archive/refs/tags/$Ref.zip"
         } else {
             "https://github.com/$Repo/archive/refs/heads/$Ref.zip"
         }
-        $zipFile = Join-Path $tmpDir "excession.zip"
-        Write-Host "Downloading Excession ($Ref) from $zipUrl ..."
+        $zipFile = Join-Path $tmpDir "gencai.zip"
+        Write-Host "Downloading gencai ($Ref) from $zipUrl ..."
         Invoke-WebRequest -UseBasicParsing -Uri $zipUrl -OutFile $zipFile
         Expand-Archive -Path $zipFile -DestinationPath $tmpDir -Force
-        $found = Get-ChildItem -Directory $tmpDir | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName "excession\__main__.py") } | Select-Object -First 1
+        $found = Get-ChildItem -Directory $tmpDir | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName "gencai\__main__.py") } | Select-Object -First 1
         if (-not $found) {
-            throw "Downloaded archive did not contain excession\__main__.py"
+            throw "Downloaded archive did not contain gencai\__main__.py"
         }
         $resolvedSrc = $found.FullName
     }
 
     New-Item -ItemType Directory -Force -Path $InstallRoot, $BinDir | Out-Null
-    foreach ($sub in @("excession", "examples")) {
+    foreach ($sub in @("gencai", "examples")) {
         $dst = Join-Path $InstallRoot $sub
         if (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Recurse -Force }
         $srcSub = Join-Path $resolvedSrc $sub
@@ -143,7 +143,7 @@ try {
             Copy-Item -LiteralPath $srcSub -Destination $dst -Recurse -Force
         }
     }
-    Get-ChildItem -LiteralPath (Join-Path $InstallRoot "excession") -Directory -Filter "__pycache__" -Recurse -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+    Get-ChildItem -LiteralPath (Join-Path $InstallRoot "gencai") -Directory -Filter "__pycache__" -Recurse -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
     foreach ($meta in @("LICENSE", "NOTICE", "AUTHORS.md", "install.ps1")) {
         $mSrc = Join-Path $resolvedSrc $meta
         if (Test-Path -LiteralPath $mSrc) {
@@ -151,8 +151,8 @@ try {
         }
     }
 
-    # Ship exc.cmd only (never exc.ps1): PowerShell prefers .ps1 over .cmd on PATH and blocks unsigned
-    # .ps1 shims under default ExecutionPolicy Restricted, whereas exc.cmd works in both PowerShell and CMD.
+    # Ship gencai.cmd only (never gencai.ps1): PowerShell prefers .ps1 over .cmd on PATH and blocks unsigned
+    # .ps1 shims under default ExecutionPolicy Restricted, whereas gencai.cmd works in both PowerShell and CMD.
     if ((Test-Path -LiteralPath $excPs1Path) -and (Test-ManagedLauncher -Path $excPs1Path)) {
         Remove-Item -LiteralPath $excPs1Path -Force
     }
@@ -164,7 +164,7 @@ try {
         $excCmd = @"
 @echo off
 rem Copyright 2026 Murat A. Genc. Apache-2.0.
-rem Managed by Excession install.ps1
+rem Managed by gencai install.ps1
 setlocal
 for /f "tokens=2 delims=:" %%A in ('chcp 2^>nul') do set "_EXC_CP=%%A"
 if defined _EXC_CP set "_EXC_CP=%_EXC_CP: =%"
@@ -181,7 +181,7 @@ goto :_exc_go
 :_exc_pp
 set "PYTHONPATH=$cmdInstallRoot;%PYTHONPATH%"
 :_exc_go
-"$cmdPyExe" -m excession %*
+"$cmdPyExe" -m gencai %*
 set "_EXC_RC=%errorlevel%"
 if defined _EXC_CP chcp %_EXC_CP% >nul 2>nul
 exit /b %_EXC_RC%
@@ -190,7 +190,7 @@ exit /b %_EXC_RC%
         $excCmd = @"
 @echo off
 rem Copyright 2026 Murat A. Genc. Apache-2.0.
-rem Managed by Excession install.ps1
+rem Managed by gencai install.ps1
 setlocal
 if exist "$cmdPyExe" goto :_exc_run
 >&2 echo error: Python interpreter not found at "$cmdPyExe" (it may have moved or been updated). Re-run install.ps1.
@@ -202,7 +202,7 @@ goto :_exc_go
 :_exc_pp
 set "PYTHONPATH=$cmdInstallRoot;%PYTHONPATH%"
 :_exc_go
-"$cmdPyExe" -m excession %*
+"$cmdPyExe" -m gencai %*
 exit /b %errorlevel%
 "@
     }
@@ -216,22 +216,22 @@ exit /b %errorlevel%
             $newPath = ($parts + $BinDir) -join ";"
             [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
             $env:Path = "$BinDir;$env:Path"
-            Write-Host "Added $BinDir to your user PATH (open a new terminal if 'exc' is not recognized immediately)."
+            Write-Host "Added $BinDir to your user PATH (open a new terminal if 'gencai' is not recognized immediately)."
         }
     }
 
-    Write-Host "Installed Excession to $InstallRoot"
+    Write-Host "Installed gencai to $InstallRoot"
     Write-Host "Launcher created at $excCmdPath"
     Write-Host ""
 
     try {
         & $excCmdPath hw
     } catch {
-        Write-Warning "Hardware probe (exc hw) did not complete: $_"
+        Write-Warning "Hardware probe (gencai hw) did not complete: $_"
     }
     Write-Host ""
     Write-Host "Ready! Try:"
-    Write-Host "  exc run `"$InstallRoot\examples\hello.exc`""
+    Write-Host "  gencai run `"$InstallRoot\examples\hello.gai`""
 } finally {
     if ($tmpDir -and (Test-Path -LiteralPath $tmpDir)) {
         Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue

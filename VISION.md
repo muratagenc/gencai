@@ -1,7 +1,7 @@
-# Excession — vision (Murat, 2026-12-02)
+# gencai — vision (Murat, 2026-12-02)
 
-Name (2026-12-02, Murat): **Excession**, after Iain M. Banks' 1996 novel: an object so far ahead that it outclasses
-every civilization's technology. Source files end in `.exc`; the command is `exc`.
+Name (2026-12-02, Murat): **gencai**, after Iain M. Banks' 1996 novel: an object so far ahead that it outclasses
+every civilization's technology. Source files end in `.gai`; the command is `gencai`.
 
 Murat: "it has to be much more user friendly than any other language, it has to be the fastest, in other words,
 optimize every aspect of language skills" — and include the best of ALL languages (Python, C/C++, Rust and beyond).
@@ -36,14 +36,14 @@ Roadmap (each step: debate -> consensus -> build -> tests, by the debate team):
 Added by Murat (2026-12-02):
 10. Installs everywhere — Windows, macOS, Linux, on every CPU (x86_64, ARM64, ...): installer scripts, pip/pipx,
     and standalone binaries.
-11. Uses all the hardware — the installer checks the machine (CPU cores and SIMD, RAM, GPU, TPU/NPU) and Excession
+11. Uses all the hardware — the installer checks the machine (CPU cores and SIMD, RAM, GPU, TPU/NPU) and gencai
     takes advantage of everything available, without the programmer writing device-specific code, with automatic
     fallback and identical results on every device. Claimed only with measured speed-ups on the scorecard.
-12. Quantum-ready — Excession learns from quantum programming (e.g. linear types for no-cloning, automatic
+12. Quantum-ready — gencai learns from quantum programming (e.g. linear types for no-cloning, automatic
     uncomputation, hybrid classical–quantum control) and can write and run quantum programs: emit standard formats
     (OpenQASM 3 / QIR), run on simulators (CPU/GPU) and real quantum hardware through cloud backends, treating a QPU
     as one more device beside CPU, GPU and TPU. Claims only for what is demonstrated.
-13. The best human–computer interface — Excession learns from human languages and cognitive science (how people
+13. The best human–computer interface — gencai learns from human languages and cognitive science (how people
     read, remember and disambiguate language; non-English speakers; voice and accessibility) so it is the clearest
     bridge between people and machines. It must be fit for future human-interfacing and implanted devices (e.g.
     brain–computer interfaces and AI chip implants): safety-critical, certifiable (medical-device software

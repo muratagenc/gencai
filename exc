@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-"""Root launcher for Excession 0.1 (`./exc run`, `./exc check`, `./exc explain`, `./exc hw`)."""
+"""Deprecated root launcher `./exc` (D-047): same as `bin/gencai`, plus a one-line stderr note."""
 from __future__ import annotations
 
 import os
@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.realpath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from excession.__main__ import main
+from gencai.__main__ import main_exc
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main_exc())

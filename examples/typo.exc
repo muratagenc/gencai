@@ -1,3 +1,0 @@
-# Friendly typo detection ("did you mean" via edit distance)
-let message = "Welcome to Excession"
-print mesage

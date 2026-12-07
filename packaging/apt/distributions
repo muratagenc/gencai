@@ -1,9 +1,9 @@
-# apt-ftparchive configuration for the Excession APT repository (D-046).
-Origin: Excession
-Label: Excession
+# apt-ftparchive configuration for the gencai APT repository (D-046).
+Origin: gencai
+Label: gencai
 Suite: stable
 Codename: stable
 Architectures: amd64 arm64 all
 Components: main
-Description: Excession packages by Murat A. Genc
+Description: gencai packages by Murat A. Genc
 SignWith: no

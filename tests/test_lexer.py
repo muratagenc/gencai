@@ -5,15 +5,15 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from excession.diagnostics import ExcessionError, apply_edits
-from excession.lexer import lex
+from gencai.diagnostics import GencaiError, apply_edits
+from gencai.lexer import lex
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class LexerTests(unittest.TestCase):
     def test_lossless_roundtrip_on_all_examples(self):
-        for exc_file in sorted((ROOT / "examples").glob("*.exc")):
+        for exc_file in sorted((ROOT / "examples").glob("*.gai")):
             src = exc_file.read_text(encoding="utf-8")
             stream = lex(src, str(exc_file))
             self.assertEqual(
@@ -24,7 +24,7 @@ class LexerTests(unittest.TestCase):
 
     def test_lossless_roundtrip_comments_blank_lines_and_crlf(self):
         src = "# header\r\n\r\nlet x = $19.99  # inline\r\nfor i in 1..<10\r\n    print i\r\n"
-        stream = lex(src, "sample.exc")
+        stream = lex(src, "sample.gai")
         self.assertEqual(stream.reconstruct(), src)
 
     def test_range_and_float_disambiguation(self):
@@ -36,23 +36,23 @@ class LexerTests(unittest.TestCase):
 
     def test_tab_indentation_emits_e002_with_fix(self):
         src = "if true\n\tprint \"hi\"\n"
-        with self.assertRaises(ExcessionError) as ctx:
-            lex(src, "tabs.exc")
+        with self.assertRaises(GencaiError) as ctx:
+            lex(src, "tabs.gai")
         d = ctx.exception.diagnostics[0]
         self.assertEqual(d.code, "E002")
         self.assertIn("spaces", d.message.lower())
         fixed = apply_edits(src, d.fixes[0].edits)
         self.assertEqual(fixed, "if true\n    print \"hi\"\n")
-        self.assertEqual(lex(fixed, "tabs.exc").reconstruct(), fixed)
+        self.assertEqual(lex(fixed, "tabs.gai").reconstruct(), fixed)
 
     def test_unterminated_string_emits_e008(self):
-        with self.assertRaises(ExcessionError) as ctx:
-            lex('print "hello\n', "bad.exc")
+        with self.assertRaises(GencaiError) as ctx:
+            lex('print "hello\n', "bad.gai")
         self.assertEqual(ctx.exception.diagnostics[0].code, "E008")
 
     def test_incomplete_money_emits_e009(self):
-        with self.assertRaises(ExcessionError) as ctx:
-            lex("let p = $\n", "bad.exc")
+        with self.assertRaises(GencaiError) as ctx:
+            lex("let p = $\n", "bad.gai")
         self.assertEqual(ctx.exception.diagnostics[0].code, "E009")
 
     def test_reserved_words_tagged(self):

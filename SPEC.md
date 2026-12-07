@@ -1,27 +1,31 @@
-# Excession 0.x language spec (Step 0, 2026-12-02)
+# gencai 0.x language spec (Step 0, 2026-12-02)
 
 Status: **design document (0.1 in progress).** Each rule names the release that implements it and its status (`shipped` / `in progress` / `planned`).
 Decision numbers (D-NNN) point to `decisions.md`. Every design question has a decided default with a switch rule (Murat's Decision mandate).
 
-Executable-doc contract (D-016): every example is a ```` ```excession ```` block followed directly by an
+Executable-doc contract (D-016): every example is a ```` ```gencai ```` block followed directly by an
 ```` ```expect ```` block. The first line of the expect block is `since: 0.N`. After that come either `out:` lines
 (the exact stdout) or one `error: CODE` line followed by `mention:` lines (words the message must contain).
 From 0.1 on, these pairs are golden tests. `tests/test_docs.py` already checks their shape.
 
 ---
 
+Name and files (D-047, shipped): the language is **gencai** (formerly called Excession). Source files end in `.gai`;
+the command is `gencai` (`gencai FILE.gai` is short for `gencai run FILE.gai`). Until 0.3.0 the old `exc` command and
+`.exc` files still work and print one `note:` line on stderr (never in JSON mode). See `RENAME.md`.
+
 ## 1. Design principles
 
-1. **One canonical form per construct.** No synonyms. `exc fmt` rewrites code into the canonical form (D-002).
+1. **One canonical form per construct.** No synonyms. `gencai fmt` rewrites code into the canonical form (D-002).
 2. **The spec owns the semantics, not the backend.** Python (0.1) and C (0.3) must give the same results on every
    golden test (D-007).
 3. **Errors only use words the learner has already met at their dial level** (Marceau et al. 2011). Every error
    has a code, a location and at least one concrete fix (D-012).
 4. **Friendliness and speed are hypotheses** until SCORECARD.md has a number for them (D-001, D-014).
 
-## 2. Where Excession deliberately does NOT copy Python (D-003..D-006)
+## 2. Where gencai deliberately does NOT copy Python (D-003..D-006)
 
-| Python | Excession | Why |
+| Python | gencai | Why |
 |---|---|---|
 | `x = 1` creates a name | `let x = 1` (fixed) / `var x = 1` (can change); a bare `x = 1` requires an existing `var` | A typo can no longer silently create a new variable |
 | truthiness (`if items:`) | conditions must be `Bool` (`if items.is_empty()`) | Empty-list, 0 and "" bugs become errors |
@@ -39,7 +43,7 @@ an operator such as `-` or `+`, the parser emits E013 ("write `print(-x)`") rath
 Command calls only exist at the start of a statement. Inside expressions, parentheses are required (with optional
 named/label arguments, e.g. `split($1.00, into: 3)`).
 
-**VISION's example line in Excession (D-002).** Free English word order is rejected (the AppleScript/COBOL trap),
+**VISION's example line in gencai (D-002).** Free English word order is rejected (the AppleScript/COBOL trap),
 but VISION item 2 IS delivered through a **closed, unambiguous phrase grammar**:
 1. A fixed set of reserved label words (`of to from at by with into over per`) may label parameters in function
    signatures (`fn buy(qty: Qty[shares], of sym: Symbol)`), enabling statement-level phrase calls (`buy 3 shares of SPY`, 0.2).
@@ -132,23 +136,23 @@ Verified Python facts behind this design (run 2026-12-02, CPython 3.12): `0.1 + 
 
 - 0.1: `use python "math"` makes Python module names available. Results are `Any`, with effect `Unknown`.
 - 0.3: `use c "m.h"` inside `unsafe`, or through a typed `extern fn` declaration.
-- **Source maps are required in 0.1.** Every runtime error shows `.exc` lines, never generated Python.
+- **Source maps are required in 0.1.** Every runtime error shows `.gai` lines, never generated Python.
 
 ## 7. Error-message style (D-012)
 
 ```
-error E012: `total` is used before it was made        (sum.exc, line 2)
+error E012: `total` is used before it was made        (sum.gai, line 2)
   2 | total = total + 5
       ^^^^^
   To make a new name, write `var` (it can change) or `let` (it stays fixed).
   fix:  var total = 5
 ```
-Rules: a stable code (`exc explain E012`), file:line and a caret, one sentence saying what went wrong, then a
+Rules: a stable code (`gencai explain E012`), file:line and a caret, one sentence saying what went wrong, then a
 fix written as code. The fix can be applied mechanically, and the result must compile (scorecard check
 `fix_compiles`). Level-0 messages may not use the words on the level-1+ vocabulary list (`type`, `annotation`,
 `generic`, `borrow`, `lifetime`, `effect`, `pointer`). An AI-suggested fix (opt-in external provider via stdlib
 `urllib`, D-017/D-032) is always shown as a diff, labelled as AI, logged, and **never applied silently**.
-Diagnostics share one structured model rendered as text and as JSONL (`exc check --format=json`, D-025).
+Diagnostics share one structured model rendered as text and as JSONL (`gencai check --format=json`, D-025).
 
 ## 8. Grammar of the 0.1 subset (EBNF sketch)
 
@@ -195,7 +199,7 @@ must return on every path (`E023`, D-006/D-042).
 
 ## 9. Examples
 
-```excession
+```gencai
 print "hello"
 ```
 ```expect
@@ -203,7 +207,7 @@ since: 0.1
 out: hello
 ```
 
-```excession
+```gencai
 var total = 0
 for i in 1..10
     total = total + i
@@ -214,7 +218,7 @@ since: 0.1
 out: 55
 ```
 
-```excession
+```gencai
 fn area(w, h)
     return w * h
 print area(3, 4)
@@ -224,7 +228,7 @@ since: 0.1
 out: 12
 ```
 
-```excession
+```gencai
 let names = ["Ada", "Linus", "Grace"]
 for n in names
     if n.length() > 4
@@ -236,7 +240,7 @@ out: Linus has a long name
 out: Grace has a long name
 ```
 
-```excession
+```gencai
 record Point
     x: Float
     y: Float
@@ -248,7 +252,7 @@ since: 0.1
 out: 25.0
 ```
 
-```excession
+```gencai
 print 7 / 2
 print 7 div 2
 print 7 mod 2
@@ -264,7 +268,7 @@ out: -4
 out: 1
 ```
 
-```excession
+```gencai
 use python "math"
 print math.sqrt(2.0)
 ```
@@ -273,7 +277,7 @@ since: 0.1
 out: 1.4142135623730951
 ```
 
-```excession
+```gencai
 total = 5
 ```
 ```expect
@@ -283,7 +287,7 @@ mention: var
 mention: let
 ```
 
-```excession
+```gencai
 let items = []
 if items
     print "has items"
@@ -294,7 +298,7 @@ error: E020
 mention: is_empty
 ```
 
-```excession
+```gencai
 var x = 9223372036854775807
 x = x + 1
 ```
@@ -304,7 +308,7 @@ error: E030
 mention: too big
 ```
 
-```excession
+```gencai
 let x = 4
 print -x
 ```
@@ -314,7 +318,7 @@ error: E013
 mention: print(-x)
 ```
 
-```excession
+```gencai
 let price = $19.99
 print price * 3
 print 5% of $200
@@ -325,7 +329,7 @@ out: $59.97
 out: $10.00
 ```
 
-```excession
+```gencai
 let cash = $500
 let held = 3 shares
 print cash + held
@@ -337,7 +341,7 @@ mention: dollars
 mention: shares
 ```
 
-```excession
+```gencai
 print split($1.00, into: 3)
 print split(-$1.00, into: 3)
 ```
@@ -347,7 +351,7 @@ out: [$0.34, $0.33, $0.33]
 out: [-$0.34, -$0.33, -$0.33]
 ```
 
-```excession
+```gencai
 let cost = $90.00
 let n = 3 shares
 let each = cost / n
@@ -362,7 +366,7 @@ out: $60.00
 
 ### D-002 golden examples
 
-```excession
+```gencai
 let price = $100.00
 let avg = $120.00
 print "buy" if price < avg
@@ -372,7 +376,7 @@ since: 0.1
 out: buy
 ```
 
-```excession
+```gencai
 fn buy(qty: Qty[shares], of sym: Str)
     print "{qty} of {sym}"
 let price = $100.00
@@ -384,7 +388,7 @@ since: 0.2
 out: 3 shares of SPY
 ```
 
-```excession
+```gencai
 buy 3 share of "SPY"
 ```
 ```expect
@@ -393,7 +397,7 @@ error: E043
 mention: shares
 ```
 
-```excession
+```gencai
 var x = 0
 x = 1 if true if false
 ```
@@ -405,7 +409,7 @@ mention: trailing
 
 ### D-033 value semantics golden examples
 
-```excession
+```gencai
 var a = [1, 2]
 let b = a
 a.append(3)
@@ -416,7 +420,7 @@ since: 0.1
 out: 2
 ```
 
-```excession
+```gencai
 record Box
     v: Int
 var a = Box(v: 1)
@@ -429,7 +433,7 @@ since: 0.1
 out: 1
 ```
 
-```excession
+```gencai
 fn mutate(xs)
     var local = xs
     local.append(99)
@@ -446,7 +450,7 @@ out: 2
 
 ### D-039 and D-040 golden examples (ranges and 0.1 function inference)
 
-```excession
+```gencai
 var c1 = 0
 for i in 1..1
     c1 = c1 + 1
@@ -467,7 +471,7 @@ out: 0
 out: 0
 ```
 
-```excession
+```gencai
 print double(21)
 fn double(n)
     return n * 2
@@ -477,7 +481,7 @@ since: 0.1
 out: 42
 ```
 
-```excession
+```gencai
 fn unused(a, b)
     return a * b
 ```
@@ -487,7 +491,7 @@ error: E022
 mention: unused
 ```
 
-```excession
+```gencai
 fn bump(x)
     return x + 1
 print bump(1)
@@ -501,7 +505,7 @@ mention: number
 
 ### D-042 and D-043 golden examples (`% of Int` promotion and `Any` boundary checks)
 
-```excession
+```gencai
 let n = 200
 print 5% of n
 print 5% of 3
@@ -512,7 +516,7 @@ out: 10.0
 out: 0.15
 ```
 
-```excession
+```gencai
 fn takes(n: Int)
     print n + 1
 use python "math"

@@ -22,7 +22,7 @@ keys.txt
 .env
 .env.*
 # One deliberate exception: the public APT verification key, never a private key.
-!packaging/apt/excession-archive-public.asc
+!packaging/apt/gencai-archive-public.asc
 # Encrypted private-key backup belongs outside the repo; never ignore the rule globally.
 signing-key.asc.gpg
 

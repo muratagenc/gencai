@@ -1,6 +1,6 @@
 @echo off
 rem Copyright 2026 Murat A. Genc. Apache-2.0.
-rem Windows launcher for Excession 0.1 (exc.cmd run / check / explain / hw).
+rem Deprecated Windows launcher (D-047): use gencai.cmd. Same commands, plus a stderr note.
 setlocal
 set "EXC_ROOT=%~dp0"
 if "%EXC_ROOT:~-1%"=="\" set "EXC_ROOT=%EXC_ROOT:~0,-1%"
@@ -11,8 +11,8 @@ if defined PYTHONPATH (
 )
 where py >nul 2>nul
 if %errorlevel%==0 (
-    py -3 -m excession %*
+    py -3 -c "import sys; from gencai.__main__ import main_exc; sys.exit(main_exc())" %*
     exit /b %errorlevel%
 )
-python -m excession %*
+python -c "import sys; from gencai.__main__ import main_exc; sys.exit(main_exc())" %*
 exit /b %errorlevel%

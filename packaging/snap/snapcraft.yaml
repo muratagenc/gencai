@@ -1,8 +1,8 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-name: excession
+name: gencai
 base: core24
 version: '@VERSION@'
-summary: Excession programming language toolchain
+summary: gencai programming language toolchain
 description: |
   Statically checked language with exact decimal money, friendly diagnostics,
   Python interop, and hardware profiling. Copyright 2026 Murat A. Genc.
@@ -10,26 +10,26 @@ grade: stable
 confinement: strict
 license: Apache-2.0
 contact: 11024858+muratagenc@users.noreply.github.com
-issues: https://github.com/muratagenc/excession/issues
-source-code: https://github.com/muratagenc/excession
+issues: https://github.com/muratagenc/gencai/issues
+source-code: https://github.com/muratagenc/gencai
 architectures:
   - build-on: [amd64]
   - build-on: [arm64]
 apps:
-  exc:
-    command: usr/bin/exc
+  gencai:
+    command: usr/bin/gencai
     environment:
-      PYTHONPATH: $SNAP/usr/lib/excession
+      PYTHONPATH: $SNAP/usr/lib/gencai
 parts:
-  excession:
+  gencai:
     plugin: dump
     source: .
     stage-packages: [python3-minimal]
     override-build: |
       craftctl default
-      mkdir -p "$CRAFT_PART_INSTALL/usr/lib/excession" "$CRAFT_PART_INSTALL/usr/bin"
-      cp -a excession examples "$CRAFT_PART_INSTALL/usr/lib/excession/"
-      printf '%s\n' '#!/bin/sh' 'exec "$SNAP/usr/bin/python3" -m excession "$@"' > "$CRAFT_PART_INSTALL/usr/bin/exc"
-      chmod 755 "$CRAFT_PART_INSTALL/usr/bin/exc"
-      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/excession/LICENSE"
-      install -Dm644 NOTICE "$CRAFT_PART_INSTALL/usr/share/doc/excession/NOTICE"
+      mkdir -p "$CRAFT_PART_INSTALL/usr/lib/gencai" "$CRAFT_PART_INSTALL/usr/bin"
+      cp -a gencai examples "$CRAFT_PART_INSTALL/usr/lib/gencai/"
+      printf '%s\n' '#!/bin/sh' 'exec "$SNAP/usr/bin/python3" -m gencai "$@"' > "$CRAFT_PART_INSTALL/usr/bin/gencai"
+      chmod 755 "$CRAFT_PART_INSTALL/usr/bin/gencai"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/gencai/LICENSE"
+      install -Dm644 NOTICE "$CRAFT_PART_INSTALL/usr/share/doc/gencai/NOTICE"

@@ -62,27 +62,27 @@ jobs:
       - name: Run README quick-start commands verbatim
         shell: bash
         run: |
-          python -m excession run examples/hello.exc
-          python -m excession run examples/trading_rule.exc
-          python -m excession run examples/fizzbuzz.exc
-          python -m excession run examples/interop.exc
-          python -m excession explain E040
-          python -m excession hw --no-save
-          if python -m excession check examples/money.exc; then
-            echo "Expected money.exc to fail with E040" >&2
+          python -m gencai run examples/hello.gai
+          python -m gencai run examples/trading_rule.gai
+          python -m gencai run examples/fizzbuzz.gai
+          python -m gencai run examples/interop.gai
+          python -m gencai explain E040
+          python -m gencai hw --no-save
+          if python -m gencai check examples/money.gai; then
+            echo "Expected money.gai to fail with E040" >&2
             exit 1
           fi
-          if python -m excession check examples/typo.exc; then
-            echo "Expected typo.exc to fail with E010" >&2
+          if python -m gencai check examples/typo.gai; then
+            echo "Expected typo.gai to fail with E010" >&2
             exit 1
           fi
-          (python -m excession check --format=json examples/money.exc || true) | python -c 'import json,sys; d=json.loads(sys.stdin.readline()); assert d["code"]=="E040", d'
-          if [[ "$(uname -s)" != MINGW* && "$(uname -s)" != MSYS* ]] && [ -x ./exc ]; then
-            ./exc run examples/hello.exc
-            ./exc run examples/trading_rule.exc
-            ./exc hw --no-save
-            if ./exc run examples/money.exc; then
-              echo "Expected ./exc run examples/money.exc to fail with E040" >&2
+          (python -m gencai check --format=json examples/money.gai || true) | python -c 'import json,sys; d=json.loads(sys.stdin.readline()); assert d["code"]=="E040", d'
+          if [[ "$(uname -s)" != MINGW* && "$(uname -s)" != MSYS* ]] && [ -x bin/gencai ]; then
+            bin/gencai run examples/hello.gai
+            bin/gencai run examples/trading_rule.gai
+            bin/gencai hw --no-save
+            if bin/gencai run examples/money.gai; then
+              echo "Expected bin/gencai run examples/money.gai to fail with E040" >&2
               exit 1
             fi
           fi
@@ -90,53 +90,53 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          .\exc.cmd run examples\hello.exc
-          .\exc.cmd hw --no-save
+          bin\gencai.cmd run examples\hello.gai
+          bin\gencai.cmd hw --no-save
           $tmp = Join-Path $env:RUNNER_TEMP "exc-win-install"
-          $env:EXCESSION_DATA_DIR = Join-Path $tmp "data"
-          $env:EXCESSION_BIN_DIR = Join-Path $tmp "bin"
-          $env:EXCESSION_CONFIG_DIR = Join-Path $tmp "config"
+          $env:GENCAI_DATA_DIR = Join-Path $tmp "data"
+          $env:GENCAI_BIN_DIR = Join-Path $tmp "bin"
+          $env:GENCAI_CONFIG_DIR = Join-Path $tmp "config"
           .\install.ps1 -NoPath
-          if (Test-Path (Join-Path $env:EXCESSION_BIN_DIR "exc.ps1")) {
-            throw "install.ps1 must not create exc.ps1 (blocked under ExecutionPolicy Restricted)"
+          if (Test-Path (Join-Path $env:GENCAI_BIN_DIR "gencai.ps1")) {
+            throw "install.ps1 must not create gencai.ps1 (blocked under ExecutionPolicy Restricted)"
           }
           $env:PYTHONPATH = "sentinel_pypath"
-          $cmdOut = (& (Join-Path $env:EXCESSION_BIN_DIR "exc.cmd") run examples\hello.exc).Trim()
-          if ($cmdOut -ne "Hello from Excession 0.1!") { throw "Unexpected exc.cmd output: $cmdOut" }
-          if ($env:PYTHONPATH -ne "sentinel_pypath") { throw "exc.cmd mutated PYTHONPATH: $env:PYTHONPATH" }
+          $cmdOut = (& (Join-Path $env:GENCAI_BIN_DIR "gencai.cmd") run examples\hello.gai).Trim()
+          if ($cmdOut -ne "Hello from gencai 0.1!") { throw "Unexpected gencai.cmd output: $cmdOut" }
+          if ($env:PYTHONPATH -ne "sentinel_pypath") { throw "gencai.cmd mutated PYTHONPATH: $env:PYTHONPATH" }
           $env:PYTHONPATH = $null
-          & (Join-Path $env:EXCESSION_BIN_DIR "exc.cmd") explain E040 | Out-Null
-          if (-not (Test-Path (Join-Path $env:EXCESSION_CONFIG_DIR "hw.json"))) {
+          & (Join-Path $env:GENCAI_BIN_DIR "gencai.cmd") explain E040 | Out-Null
+          if (-not (Test-Path (Join-Path $env:GENCAI_CONFIG_DIR "hw.json"))) {
             throw "Expected hw.json to be created by install.ps1"
           }
-          & (Join-Path $env:EXCESSION_DATA_DIR "install.ps1") -Uninstall -Purge
-          if (Test-Path (Join-Path $env:EXCESSION_BIN_DIR "exc.cmd")) { throw "exc.cmd not removed on -Uninstall" }
-          if (Test-Path $env:EXCESSION_DATA_DIR) { throw "EXCESSION_DATA_DIR not removed on -Uninstall" }
-          if (Test-Path $env:EXCESSION_CONFIG_DIR) { throw "EXCESSION_CONFIG_DIR not removed on -Uninstall -Purge" }
+          & (Join-Path $env:GENCAI_DATA_DIR "install.ps1") -Uninstall -Purge
+          if (Test-Path (Join-Path $env:GENCAI_BIN_DIR "gencai.cmd")) { throw "gencai.cmd not removed on -Uninstall" }
+          if (Test-Path $env:GENCAI_DATA_DIR) { throw "GENCAI_DATA_DIR not removed on -Uninstall" }
+          if (Test-Path $env:GENCAI_CONFIG_DIR) { throw "GENCAI_CONFIG_DIR not removed on -Uninstall -Purge" }
           # Foreign launcher protection check
-          New-Item -ItemType Directory -Force -Path $env:EXCESSION_BIN_DIR | Out-Null
-          $decoy = Join-Path $env:EXCESSION_BIN_DIR "exc.cmd"
+          New-Item -ItemType Directory -Force -Path $env:GENCAI_BIN_DIR | Out-Null
+          $decoy = Join-Path $env:GENCAI_BIN_DIR "gencai.cmd"
           Set-Content -LiteralPath $decoy -Value "@echo off`r`necho pipx-owned" -NoNewline
           $refused = $false
           try { .\install.ps1 -NoPath } catch { $refused = $true }
-          if (-not $refused) { throw "install.ps1 should refuse to overwrite foreign exc.cmd without -Force" }
+          if (-not $refused) { throw "install.ps1 should refuse to overwrite foreign gencai.cmd without -Force" }
           .\install.ps1 -Uninstall
-          if (-not (Test-Path -LiteralPath $decoy)) { throw "install.ps1 -Uninstall must keep foreign exc.cmd" }
+          if (-not (Test-Path -LiteralPath $decoy)) { throw "install.ps1 -Uninstall must keep foreign gencai.cmd" }
           .\install.ps1 -NoPath -Force
-          if ((& $decoy run examples\hello.exc).Trim() -ne "Hello from Excession 0.1!") { throw "Forced exc.cmd failed" }
+          if ((& $decoy run examples\hello.gai).Trim() -ne "Hello from gencai 0.1!") { throw "Forced gencai.cmd failed" }
           .\install.ps1 -Uninstall -Purge
-          if (Test-Path -LiteralPath $decoy) { throw "Managed exc.cmd not removed on -Uninstall -Purge" }
+          if (Test-Path -LiteralPath $decoy) { throw "Managed gencai.cmd not removed on -Uninstall -Purge" }
           # Unicode installation path check (Turkish characters + spaces)
-          $uni = Join-Path $env:RUNNER_TEMP "exc ünicöde ğ"
-          $env:EXCESSION_DATA_DIR = Join-Path $uni "data"
-          $env:EXCESSION_BIN_DIR = Join-Path $uni "bin"
-          $env:EXCESSION_CONFIG_DIR = Join-Path $uni "config"
+          $uni = Join-Path $env:RUNNER_TEMP "gencai ünicöde ğ"
+          $env:GENCAI_DATA_DIR = Join-Path $uni "data"
+          $env:GENCAI_BIN_DIR = Join-Path $uni "bin"
+          $env:GENCAI_CONFIG_DIR = Join-Path $uni "config"
           .\install.ps1 -NoPath
-          if (Test-Path (Join-Path $env:EXCESSION_BIN_DIR "exc.ps1")) {
-            throw "Unicode install must not create exc.ps1"
+          if (Test-Path (Join-Path $env:GENCAI_BIN_DIR "gencai.ps1")) {
+            throw "Unicode install must not create gencai.ps1"
           }
-          $uniCmd = (& (Join-Path $env:EXCESSION_BIN_DIR "exc.cmd") run examples\hello.exc).Trim()
-          if ($uniCmd -ne "Hello from Excession 0.1!") { throw "Unicode exc.cmd failed: $uniCmd" }
+          $uniCmd = (& (Join-Path $env:GENCAI_BIN_DIR "gencai.cmd") run examples\hello.gai).Trim()
+          if ($uniCmd -ne "Hello from gencai 0.1!") { throw "Unicode gencai.cmd failed: $uniCmd" }
           .\install.ps1 -Uninstall -Purge
 
   wheel-build:
@@ -152,16 +152,16 @@ jobs:
           python -m pip install --upgrade pip build
           python -m build
           ls -la dist/
-          ls dist/excession-*-py3-none-any.whl
+          ls dist/gencai-*-py3-none-any.whl
       - name: Install wheel into clean venv and smoke-test
         run: |
           python -m venv /tmp/exc-wheel-venv
-          /tmp/exc-wheel-venv/bin/pip install dist/excession-*-py3-none-any.whl
-          /tmp/exc-wheel-venv/bin/exc run examples/hello.exc
-          /tmp/exc-wheel-venv/bin/exc explain E040 >/dev/null
-          if /tmp/exc-wheel-venv/bin/exc check --format=json examples/money.exc > /tmp/wheel-check.json; then
-            echo "Expected money.exc check to fail with E040" >&2
+          /tmp/exc-wheel-venv/bin/pip install dist/gencai-*-py3-none-any.whl
+          /tmp/exc-wheel-venv/bin/gencai run examples/hello.gai
+          /tmp/exc-wheel-venv/bin/gencai explain E040 >/dev/null
+          if /tmp/exc-wheel-venv/bin/gencai check --format=json examples/money.gai > /tmp/wheel-check.json; then
+            echo "Expected money.gai check to fail with E040" >&2
             exit 1
           fi
           python -c 'import json; d = json.loads(open("/tmp/wheel-check.json", encoding="utf-8").readline()); assert d["code"] == "E040", d'
-          /tmp/exc-wheel-venv/bin/exc hw --no-save
+          /tmp/exc-wheel-venv/bin/gencai hw --no-save

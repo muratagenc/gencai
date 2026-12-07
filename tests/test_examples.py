@@ -13,7 +13,7 @@ EXAMPLES = ROOT / "examples"
 
 class ExamplesTests(unittest.TestCase):
     def test_every_example_matches_expected_output(self):
-        exc_files = sorted(EXAMPLES.glob("*.exc"))
+        exc_files = sorted(EXAMPLES.glob("*.gai"))
         self.assertGreaterEqual(len(exc_files), 6)
         for exc_file in exc_files:
             exp_file = exc_file.with_suffix(".expected.txt")
@@ -25,7 +25,7 @@ class ExamplesTests(unittest.TestCase):
             rel = exc_file.relative_to(ROOT).as_posix()
             with self.subTest(example=exc_file.name):
                 proc = subprocess.run(
-                    [sys.executable, "-m", "excession", "run", rel],
+                    [sys.executable, "-m", "gencai", "run", rel],
                     cwd=str(ROOT),
                     capture_output=True,
                     text=True,

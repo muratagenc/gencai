@@ -1,17 +1,17 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
-"""Executable-doc golden tests (D-016): runs every `since: 0.1` ```excession + ```expect pair in SPEC.md."""
+"""Executable-doc golden tests (D-016): runs every `since: 0.1` ```gencai + ```expect pair in SPEC.md."""
 from __future__ import annotations
 
 import re
 import unittest
 from pathlib import Path
 
-from excession.compiler import run_source
-from excession.diagnostics import check_vocab_ok
+from gencai.compiler import run_source
+from gencai.diagnostics import check_vocab_ok
 
 ROOT = Path(__file__).resolve().parents[1]
 PAIR_RE = re.compile(
-    r"(?m)^```excession\n(.*?)^```\n^```expect\n(.*?)^```$",
+    r"(?m)^```gencai\n(.*?)^```\n^```expect\n(.*?)^```$",
     re.S,
 )
 
@@ -33,7 +33,7 @@ class SpecGoldenTests(unittest.TestCase):
                 continue
             ran += 1
             with self.subTest(spec_pair=idx, first_line=code.splitlines()[0] if code else ""):
-                res = run_source(code, f"spec_{idx}.exc", capture_stdout=True)
+                res = run_source(code, f"spec_{idx}.gai", capture_stdout=True)
                 rest = lines[1:]
                 if rest[0].startswith("out:"):
                     expected_out = "\n".join(ln[len("out:"):].lstrip(" ") for ln in rest if ln.startswith("out:"))

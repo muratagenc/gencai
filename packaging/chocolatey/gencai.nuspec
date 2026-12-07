@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Murat A. Genc. Apache-2.0. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>gencai</id>
+    <version>@VERSION@</version>
+    <packageSourceUrl>https://github.com/muratagenc/gencai</packageSourceUrl>
+    <owners>Murat A. Genc</owners>
+    <authors>Murat A. Genc</authors>
+    <title>gencai</title>
+    <projectUrl>https://github.com/muratagenc/gencai</projectUrl>
+    <licenseUrl>https://github.com/muratagenc/gencai/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Statically checked language with exact money and friendly errors.</description>
+    <summary>gencai compiler and gencai hardware profiler.</summary>
+    <copyright>Copyright 2026 Murat A. Genc</copyright>
+    <tags>gencai programming-language compiler money</tags>
+    <releaseNotes>https://github.com/muratagenc/gencai/releases/tag/v@VERSION@</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

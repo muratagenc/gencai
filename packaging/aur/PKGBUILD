@@ -1,14 +1,16 @@
 # Copyright 2026 Murat A. Genc. Apache-2.0.
 # Maintainer: Murat A. Genc <11024858+muratagenc@users.noreply.github.com>
-pkgname=excession
+pkgname=gencai
 pkgver=@VERSION@
 pkgrel=1
 pkgdesc='Statically checked language with exact money and friendly errors'
 arch=('any')
-url='https://github.com/muratagenc/excession'
+replaces=('excession')  # rename-compat (D-047)
+conflicts=('excession')  # rename-compat (D-047)
+url='https://github.com/muratagenc/gencai'
 license=('Apache-2.0')
 depends=('python>=3.10')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/muratagenc/excession/archive/refs/tags/v$pkgver.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::https://github.com/muratagenc/gencai/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('@SOURCE_SHA256@')
 
 check() {
@@ -18,19 +20,19 @@ check() {
 
 package() {
   cd "$pkgname-$pkgver"
-  install -dm755 "$pkgdir/usr/lib/excession" "$pkgdir/usr/bin"
-  cp -a excession examples "$pkgdir/usr/lib/excession/"
-  cat > "$pkgdir/usr/bin/exc" <<'EOF'
+  install -dm755 "$pkgdir/usr/lib/gencai" "$pkgdir/usr/bin"
+  cp -a gencai examples "$pkgdir/usr/lib/gencai/"
+  cat > "$pkgdir/usr/bin/gencai" <<'EOF'
 #!/bin/sh
-PYTHONPATH="/usr/lib/excession${PYTHONPATH:+:$PYTHONPATH}"
+PYTHONPATH="/usr/lib/gencai${PYTHONPATH:+:$PYTHONPATH}"
 export PYTHONPATH
-exec /usr/bin/python3 -m excession "$@"
+exec /usr/bin/python3 -m gencai "$@"
 EOF
-  chmod 755 "$pkgdir/usr/bin/exc"
+  chmod 755 "$pkgdir/usr/bin/gencai"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
-  install -Dm644 packaging/debian/exc.bash "$pkgdir/usr/share/bash-completion/completions/exc"
-  install -Dm644 packaging/debian/exc.zsh "$pkgdir/usr/share/zsh/site-functions/_exc"
-  install -Dm644 packaging/debian/exc.fish "$pkgdir/usr/share/fish/vendor_completions.d/exc.fish"
-  install -Dm644 packaging/debian/exc.1 "$pkgdir/usr/share/man/man1/exc.1"
+  install -Dm644 packaging/debian/gencai.bash "$pkgdir/usr/share/bash-completion/completions/gencai"
+  install -Dm644 packaging/debian/gencai.zsh "$pkgdir/usr/share/zsh/site-functions/_exc"
+  install -Dm644 packaging/debian/gencai.fish "$pkgdir/usr/share/fish/vendor_completions.d/gencai.fish"
+  install -Dm644 packaging/debian/gencai.1 "$pkgdir/usr/share/man/man1/gencai.1"
 }
