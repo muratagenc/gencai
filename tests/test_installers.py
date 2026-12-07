@@ -50,7 +50,8 @@ class InstallerAndPackagingTests(unittest.TestCase):
             self.assertIn('license-files = ["LICENSE", "NOTICE", "AUTHORS.md"]', raw)
             self.assertIn('name = "Murat A. Genc"', raw)
             self.assertIn("dependencies = []", raw)
-            self.assertIn('exc = "gencai.__main__:main"', raw)
+            self.assertIn('gencai = "gencai.__main__:main"', raw)
+            self.assertIn('exc = "gencai.__main__:main_exc"', raw)
 
     def test_install_artifacts_docs_and_workflows_exist(self):
         required = [
